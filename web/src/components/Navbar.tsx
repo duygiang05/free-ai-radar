@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import {
+  Check,
   Cloud,
   Cpu,
   Github,
@@ -7,6 +9,7 @@ import {
   Moon,
   Radar,
   Send,
+  Share2,
   Sparkles,
   Sun,
 } from 'lucide-react';
@@ -54,6 +57,24 @@ export function Navbar({
   onToggleTheme,
   stats,
 }: NavbarProps) {
+  const [copiedUrl, setCopiedUrl] = useState(false);
+
+  const handleShareUrl = async () => {
+    const shareUrl = window.location.href;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedUrl(true);
+    setTimeout(() => setCopiedUrl(false), 1800);
+  };
+
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -80,6 +101,20 @@ export function Navbar({
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleShareUrl}
+              title="Sao chép liên kết kèm bộ lọc hiện tại"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                copiedUrl
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              {copiedUrl ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+              <span className="hidden sm:inline">{copiedUrl ? 'Đã copy link' : 'Chia sẻ'}</span>
+            </button>
+
             <a
               href="https://t.me/free_ai_cloud_radar"
               target="_blank"

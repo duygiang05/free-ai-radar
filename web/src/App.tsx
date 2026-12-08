@@ -17,6 +17,14 @@ import type {
   TabId,
   ThemeMode,
 } from './types/radar';
+import {
+  parseChangelogDataset,
+  parseCloudServices,
+  parseCloudStatusDataset,
+  parseLlmDataset,
+  parseLocalModels,
+} from './utils/schemaValidator';
+import { getTabFromUrl, updateUrlParams } from './utils/urlState';
 
 const THEME_STORAGE_KEY = 'free-ai-cloud-radar-theme';
 
@@ -28,8 +36,13 @@ function getInitialTheme(): ThemeMode {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('llm');
+  const [activeTab, setActiveTab] = useState<TabId>(() => getTabFromUrl());
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+
+  const handleTabChange = (tab: TabId) => {
+    setActiveTab(tab);
+    updateUrlParams({ tab: tab === 'llm' ? null : tab });
+  };
 
   const [llmData, setLlmData] = useState<LlmDataset | null>(null);
   const [cloudServices, setCloudServices] = useState<CloudService[]>([]);
@@ -72,15 +85,21 @@ export default function App() {
       setLoading(true);
       setError(null);
       try {
-        const [llm, cloud, status, local, log] = await Promise.all([
-          fetchJson<LlmDataset | null>('./data/generated/llm_models.json', null),
-          fetchJson<CloudService[]>('./data/cloud_services.json', []),
-          fetchJson<CloudStatusDataset | null>('./data/generated/cloud_status.json', null),
-          fetchJson<LocalModel[]>('./data/local_models.json', []),
-          fetchJson<ChangelogDataset | null>('./data/generated/changelog.json', null),
+        const [rawLlm, rawCloud, rawStatus, rawLocal, rawLog] = await Promise.all([
+          fetchJson<unknown>('./data/generated/llm_models.json', null),
+          fetchJson<unknown>('./data/cloud_services.json', []),
+          fetchJson<unknown>('./data/generated/cloud_status.json', null),
+          fetchJson<unknown>('./data/local_models.json', []),
+          fetchJson<unknown>('./data/generated/changelog.json', null),
         ]);
 
         if (cancelled) return;
+
+        const llm = parseLlmDataset(rawLlm);
+        const cloud = parseCloudServices(rawCloud);
+        const status = parseCloudStatusDataset(rawStatus);
+        const local = parseLocalModels(rawLocal);
+        const log = parseChangelogDataset(rawLog);
 
         if (!llm && cloud.length === 0) {
           setError('Không thể tải dữ liệu JSON từ ./data/. Hãy chạy pipeline Python trước khi mở web.');
@@ -121,7 +140,7 @@ export default function App() {
 
   const handleOpenCloudFallback = (fallbackModel: LlmModel) => {
     setLlmJumpSearch(fallbackModel.name);
-    setActiveTab('llm');
+    handleTabChange('llm');
     setSelectedConfigModel(fallbackModel);
   };
 
@@ -129,7 +148,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       <Navbar
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={handleTabChange}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         stats={stats}

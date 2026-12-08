@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CreditCard,
   ExternalLink,
@@ -8,6 +8,7 @@ import {
   Zap,
 } from 'lucide-react';
 import type { CloudCategory, CloudService, CloudStatusDataset } from '../types/radar';
+import { getBoolParam, getStringParam, updateUrlParams } from '../utils/urlState';
 
 interface CloudDirectoryProps {
   services: CloudService[];
@@ -31,12 +32,26 @@ const CATEGORY_LABELS: Record<'ALL' | CloudCategory, string> = {
 };
 
 export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
-  const [category, setCategory] = useState<'ALL' | CloudCategory>('ALL');
-  const [search, setSearch] = useState('');
-  const [onlyNoCard, setOnlyNoCard] = useState(false);
-  const [onlyNoSleep, setOnlyNoSleep] = useState(false);
-  const [onlyPostgres, setOnlyPostgres] = useState(false);
-  const [onlyCustomDomain, setOnlyCustomDomain] = useState(false);
+  const [category, setCategory] = useState<'ALL' | CloudCategory>(() => {
+    const raw = getStringParam('cat', 'ALL');
+    return (CATEGORIES as string[]).includes(raw) ? (raw as 'ALL' | CloudCategory) : 'ALL';
+  });
+  const [search, setSearch] = useState(() => getStringParam('cq', ''));
+  const [onlyNoCard, setOnlyNoCard] = useState(() => getBoolParam('nocard'));
+  const [onlyNoSleep, setOnlyNoSleep] = useState(() => getBoolParam('nosleep'));
+  const [onlyPostgres, setOnlyPostgres] = useState(() => getBoolParam('pg'));
+  const [onlyCustomDomain, setOnlyCustomDomain] = useState(() => getBoolParam('domain'));
+
+  useEffect(() => {
+    updateUrlParams({
+      cat: category === 'ALL' ? null : category,
+      cq: search.trim() || null,
+      nocard: onlyNoCard || null,
+      nosleep: onlyNoSleep || null,
+      pg: onlyPostgres || null,
+      domain: onlyCustomDomain || null,
+    });
+  }, [category, search, onlyNoCard, onlyNoSleep, onlyPostgres, onlyCustomDomain]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

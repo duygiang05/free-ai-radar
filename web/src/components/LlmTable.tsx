@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Code2,
   ExternalLink,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { LlmModel } from '../types/radar';
 import { formatContextLength } from '../utils/codeSnippets';
+import { getBoolParam, getNumberParam, getStringParam, updateUrlParams } from '../utils/urlState';
 
 interface LlmTableProps {
   models: LlmModel[];
@@ -25,15 +26,26 @@ export function LlmTable({
   onClearInitialSearch,
   onSelectConfig,
 }: LlmTableProps) {
-  const [search, setSearch] = useState(initialSearch);
-  const [provider, setProvider] = useState<string>('ALL');
-  const [minContext, setMinContext] = useState<number>(0);
-  const [onlyTools, setOnlyTools] = useState(false);
-  const [onlyVision, setOnlyVision] = useState(false);
-  const [onlyNew, setOnlyNew] = useState(false);
+  const [search, setSearch] = useState(() => initialSearch || getStringParam('q', ''));
+  const [provider, setProvider] = useState<string>(() => getStringParam('provider', 'ALL'));
+  const [minContext, setMinContext] = useState<number>(() => getNumberParam('ctx', 0, [0, 32000, 128000]));
+  const [onlyTools, setOnlyTools] = useState(() => getBoolParam('tools'));
+  const [onlyVision, setOnlyVision] = useState(() => getBoolParam('vision'));
+  const [onlyNew, setOnlyNew] = useState(() => getBoolParam('new'));
 
   // Sync external search (e.g. jump from Laptop Fit Check fallback)
   const effectiveSearch = initialSearch || search;
+
+  useEffect(() => {
+    updateUrlParams({
+      q: effectiveSearch.trim() || null,
+      provider: provider === 'ALL' ? null : provider,
+      ctx: minContext > 0 ? minContext : null,
+      tools: onlyTools || null,
+      vision: onlyVision || null,
+      new: onlyNew || null,
+    });
+  }, [effectiveSearch, provider, minContext, onlyTools, onlyVision, onlyNew]);
 
   const providers = useMemo(() => {
     const set = new Set<string>();

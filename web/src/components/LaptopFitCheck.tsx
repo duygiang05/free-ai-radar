@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import type { LlmModel, LocalModel } from '../types/radar';
+import { getNumberParam, getStringParam, updateUrlParams } from '../utils/urlState';
 import {
   evaluateLocalModelFit,
   RAM_OPTIONS,
@@ -30,10 +31,27 @@ export function LaptopFitCheck({
   cloudModels,
   onOpenCloudFallback,
 }: LaptopFitCheckProps) {
-  const [ramGb, setRamGb] = useState<number>(16);
-  const [vramGb, setVramGb] = useState<number>(6);
-  const [statusFilter, setStatusFilter] = useState<'all' | FitStatus>('all');
+  const [ramGb, setRamGb] = useState<number>(() => getNumberParam('ram', 16, RAM_OPTIONS));
+  const [vramGb, setVramGb] = useState<number>(() =>
+    getNumberParam(
+      'vram',
+      6,
+      VRAM_OPTIONS.map((v) => v.value),
+    ),
+  );
+  const [statusFilter, setStatusFilter] = useState<'all' | FitStatus>(() => {
+    const raw = getStringParam('fit', 'all');
+    return raw === 'smooth' || raw === 'playable' || raw === 'overloaded' ? raw : 'all';
+  });
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    updateUrlParams({
+      ram: ramGb,
+      vram: vramGb,
+      fit: statusFilter === 'all' ? null : statusFilter,
+    });
+  }, [ramGb, vramGb, statusFilter]);
 
   const evaluations = useMemo(
     () => localModels.map((m) => evaluateLocalModelFit(m, ramGb, vramGb, cloudModels)),

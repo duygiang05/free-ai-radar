@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { CloudService, LlmModel } from '../types/radar';
 import { generateStackEnvExample } from '../utils/codeSnippets';
+import { getStringParam, updateUrlParams } from '../utils/urlState';
 
 interface StackComposerProps {
   cloudServices: CloudService[];
@@ -32,19 +33,37 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
     [cloudServices],
   );
 
-  const [frontendId, setFrontendId] = useState<string>('');
-  const [backendId, setBackendId] = useState<string>('');
-  const [databaseId, setDatabaseId] = useState<string>('');
-  const [llmId, setLlmId] = useState<string>('');
+  const [frontendId, setFrontendId] = useState<string>(() => getStringParam('fe', ''));
+  const [backendId, setBackendId] = useState<string>(() => getStringParam('be', ''));
+  const [databaseId, setDatabaseId] = useState<string>(() => getStringParam('db', ''));
+  const [llmId, setLlmId] = useState<string>(() => getStringParam('llm', ''));
   const [copied, setCopied] = useState(false);
 
-  // Initialize defaults once datasets arrive
+  // Initialize defaults once datasets arrive (validating any ID from URL)
   useEffect(() => {
-    if (!frontendId && frontends[0]) setFrontendId(frontends[0].id);
-    if (!backendId && backends[0]) setBackendId(backends[0].id);
-    if (!databaseId && databases[0]) setDatabaseId(databases[0].id);
-    if (!llmId && llmModels[0]) setLlmId(llmModels[0].id);
+    if ((!frontendId || !frontends.some((f) => f.id === frontendId)) && frontends[0]) {
+      setFrontendId(frontends[0].id);
+    }
+    if ((!backendId || !backends.some((b) => b.id === backendId)) && backends[0]) {
+      setBackendId(backends[0].id);
+    }
+    if ((!databaseId || !databases.some((d) => d.id === databaseId)) && databases[0]) {
+      setDatabaseId(databases[0].id);
+    }
+    if ((!llmId || !llmModels.some((m) => m.id === llmId)) && llmModels[0]) {
+      setLlmId(llmModels[0].id);
+    }
   }, [frontends, backends, databases, llmModels, frontendId, backendId, databaseId, llmId]);
+
+  useEffect(() => {
+    if (!frontendId && !backendId && !databaseId && !llmId) return;
+    updateUrlParams({
+      fe: frontendId || null,
+      be: backendId || null,
+      db: databaseId || null,
+      llm: llmId || null,
+    });
+  }, [frontendId, backendId, databaseId, llmId]);
 
   const selectedFrontend = frontends.find((f) => f.id === frontendId) ?? null;
   const selectedBackend = backends.find((b) => b.id === backendId) ?? null;
