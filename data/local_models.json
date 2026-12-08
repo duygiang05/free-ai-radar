@@ -1,0 +1,178 @@
+[
+  {
+    "id": "qwen2.5-coder-1.5b",
+    "name": "Qwen 2.5 Coder 1.5B",
+    "ollama_cmd": "ollama run qwen2.5-coder:1.5b",
+    "params_b": 1.5,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 1.8,
+    "min_ram_gb": 4,
+    "best_for": ["Autocomplete", "Laptop văn phòng"],
+    "cloud_fallback_model_id": "@cf/qwen/qwen2.5-coder-32b-instruct"
+  },
+  {
+    "id": "deepseek-r1-1.5b",
+    "name": "DeepSeek-R1 Distill Qwen 1.5B",
+    "ollama_cmd": "ollama run deepseek-r1:1.5b",
+    "params_b": 1.5,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 1.9,
+    "min_ram_gb": 4,
+    "best_for": ["Reasoning nhẹ", "Học tập offline"],
+    "cloud_fallback_model_id": "DeepSeek-R1"
+  },
+  {
+    "id": "llama3.2-3b",
+    "name": "Llama 3.2 3B Instruct",
+    "ollama_cmd": "ollama run llama3.2:3b",
+    "params_b": 3.2,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 2.8,
+    "min_ram_gb": 6,
+    "best_for": ["Chat nhanh", "Tóm tắt văn bản"],
+    "cloud_fallback_model_id": "llama-3.1-8b-instant"
+  },
+  {
+    "id": "gemma3-4b",
+    "name": "Gemma 3 4B",
+    "ollama_cmd": "ollama run gemma3:4b",
+    "params_b": 4.3,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 3.8,
+    "min_ram_gb": 8,
+    "best_for": ["Đa năng", "Vision nhẹ", "Tiếng Việt ổn"],
+    "cloud_fallback_model_id": "gemini-2.5-flash"
+  },
+  {
+    "id": "qwen2.5-coder-7b",
+    "name": "Qwen 2.5 Coder 7B",
+    "ollama_cmd": "ollama run qwen2.5-coder:7b",
+    "params_b": 7.6,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 5.5,
+    "min_ram_gb": 8,
+    "best_for": ["Coding", "Autocomplete", "Debug"],
+    "cloud_fallback_model_id": "codestral-latest"
+  },
+  {
+    "id": "llama3.1-8b",
+    "name": "Llama 3.1 8B Instruct",
+    "ollama_cmd": "ollama run llama3.1:8b",
+    "params_b": 8.0,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 5.8,
+    "min_ram_gb": 8,
+    "best_for": ["General Chat", "Tool Calling", "RAG"],
+    "cloud_fallback_model_id": "llama-3.1-8b-instant"
+  },
+  {
+    "id": "deepseek-r1-8b",
+    "name": "DeepSeek-R1 Distill Llama 8B",
+    "ollama_cmd": "ollama run deepseek-r1:8b",
+    "params_b": 8.0,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 5.9,
+    "min_ram_gb": 8,
+    "best_for": ["Reasoning", "Giải thuật", "Toán"],
+    "cloud_fallback_model_id": "DeepSeek-R1"
+  },
+  {
+    "id": "gemma2-9b",
+    "name": "Gemma 2 9B",
+    "ollama_cmd": "ollama run gemma2:9b",
+    "params_b": 9.2,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 6.8,
+    "min_ram_gb": 12,
+    "best_for": ["Viết lách", "Dịch thuật", "Hỏi đáp"],
+    "cloud_fallback_model_id": "gemini-2.5-flash"
+  },
+  {
+    "id": "gemma3-12b",
+    "name": "Gemma 3 12B",
+    "ollama_cmd": "ollama run gemma3:12b",
+    "params_b": 12.2,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 9.2,
+    "min_ram_gb": 16,
+    "best_for": ["Đa phương thức", "Chất lượng cao", "Tiếng Việt tốt"],
+    "cloud_fallback_model_id": "gemini-2.5-flash"
+  },
+  {
+    "id": "phi4-14b",
+    "name": "Microsoft Phi-4 14B",
+    "ollama_cmd": "ollama run phi4:14b",
+    "params_b": 14.7,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 10.5,
+    "min_ram_gb": 16,
+    "best_for": ["STEM", "Reasoning", "Coding"],
+    "cloud_fallback_model_id": "qwen-qwq-32b"
+  },
+  {
+    "id": "qwen2.5-coder-14b",
+    "name": "Qwen 2.5 Coder 14B",
+    "ollama_cmd": "ollama run qwen2.5-coder:14b",
+    "params_b": 14.8,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 10.8,
+    "min_ram_gb": 16,
+    "best_for": ["Coding chuyên sâu", "Refactor", "Cline / Continue"],
+    "cloud_fallback_model_id": "codestral-latest"
+  },
+  {
+    "id": "deepseek-r1-14b",
+    "name": "DeepSeek-R1 Distill Qwen 14B",
+    "ollama_cmd": "ollama run deepseek-r1:14b",
+    "params_b": 14.8,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 10.8,
+    "min_ram_gb": 16,
+    "best_for": ["Suy luận logic", "Phân tích bài toán"],
+    "cloud_fallback_model_id": "DeepSeek-R1"
+  },
+  {
+    "id": "gemma3-27b",
+    "name": "Gemma 3 27B",
+    "ollama_cmd": "ollama run gemma3:27b",
+    "params_b": 27.4,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 19.5,
+    "min_ram_gb": 32,
+    "best_for": ["Đa năng cao cấp", "Vision", "Dịch & Viết"],
+    "cloud_fallback_model_id": "gemini-2.5-pro"
+  },
+  {
+    "id": "qwen2.5-coder-32b",
+    "name": "Qwen 2.5 Coder 32B",
+    "ollama_cmd": "ollama run qwen2.5-coder:32b",
+    "params_b": 32.8,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 22.0,
+    "min_ram_gb": 32,
+    "best_for": ["Coding cấp Senior", "Agentic Coding"],
+    "cloud_fallback_model_id": "@cf/qwen/qwen2.5-coder-32b-instruct"
+  },
+  {
+    "id": "deepseek-r1-32b",
+    "name": "DeepSeek-R1 Distill Qwen 32B",
+    "ollama_cmd": "ollama run deepseek-r1:32b",
+    "params_b": 32.8,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 22.0,
+    "min_ram_gb": 32,
+    "best_for": ["Deep Reasoning", "Toán & Coding phức tạp"],
+    "cloud_fallback_model_id": "qwen-qwq-32b"
+  },
+  {
+    "id": "llama3.3-70b",
+    "name": "Llama 3.3 70B Instruct",
+    "ollama_cmd": "ollama run llama3.3:70b",
+    "params_b": 70.6,
+    "quantization": "Q4_K_M",
+    "min_vram_gb": 44.0,
+    "min_ram_gb": 64,
+    "best_for": ["Flagship Open-Weight", "Tổng hợp chuyên sâu"],
+    "cloud_fallback_model_id": "llama-3.3-70b-versatile"
+  }
+]

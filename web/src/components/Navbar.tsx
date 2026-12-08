@@ -1,0 +1,175 @@
+import {
+  Cloud,
+  Cpu,
+  Github,
+  History,
+  Layers,
+  Moon,
+  Radar,
+  Send,
+  Sparkles,
+  Sun,
+} from 'lucide-react';
+import type { TabId, ThemeMode } from '../types/radar';
+
+interface NavbarProps {
+  activeTab: TabId;
+  onTabChange: (tab: TabId) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  stats: {
+    totalLlms: number;
+    newLlms: number;
+    noCardCloud: number;
+    totalCloud: number;
+    updatedAt: string;
+  };
+}
+
+const TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Sparkles }[] = [
+  { id: 'llm', label: 'Free LLM APIs', shortLabel: 'LLM APIs', icon: Sparkles },
+  { id: 'cloud', label: 'Free Cloud & DB', shortLabel: 'Cloud & DB', icon: Cloud },
+  { id: 'laptop', label: 'Laptop Fit Check', shortLabel: 'Laptop AI', icon: Cpu },
+  { id: 'composer', label: '$0 Stack Composer', shortLabel: '$0 Stack', icon: Layers },
+  { id: 'changelog', label: 'Live Changelog', shortLabel: 'Changelog', icon: History },
+];
+
+function formatUpdatedAt(iso: string): string {
+  if (!iso) return 'Đang đồng bộ...';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('vi-VN', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date);
+}
+
+export function Navbar({
+  activeTab,
+  onTabChange,
+  theme,
+  onToggleTheme,
+  stats,
+}: NavbarProps) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top bar */}
+        <div className="flex h-16 items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-500/20">
+              <Radar className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
+                  Free AI &amp; Cloud Radar
+                </span>
+                <span className="hidden sm:inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                  $0/tháng
+                </span>
+              </div>
+              <p className="hidden md:block truncate text-xs text-slate-500 dark:text-slate-400">
+                Cập nhật tự động: <span className="font-mono">{formatUpdatedAt(stats.updatedAt)}</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Right actions */}
+          <div className="flex items-center gap-2">
+            <a
+              href="https://t.me/free_ai_cloud_radar"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300 dark:hover:bg-sky-500/20"
+              title="Nhận thông báo model miễn phí mới trên Telegram"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Telegram Channel</span>
+            </a>
+
+            <a
+              href="https://github.com/OWNER/free-ai-cloud-radar"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              title="Xem mã nguồn trên GitHub"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">GitHub</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'light' ? 'Chuyển sang Dark mode' : 'Chuyển sang Light mode'}
+              title={theme === 'light' ? 'Chuyển sang Dark mode' : 'Chuyển sang Light mode'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Live Stats strip */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-100 py-2 text-xs text-slate-600 dark:border-slate-800/80 dark:text-slate-400">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span>
+              <strong className="font-semibold text-slate-900 dark:text-white">{stats.totalLlms}</strong> Free LLM APIs
+              {stats.newLlms > 0 && (
+                <span className="ml-1.5 rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                  +{stats.newLlms} NEW
+                </span>
+              )}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-indigo-500" />
+            <span>
+              <strong className="font-semibold text-slate-900 dark:text-white">{stats.noCardCloud}</strong>/{stats.totalCloud} Cloud &amp; DB không cần thẻ Visa
+            </span>
+          </div>
+
+          <div className="md:hidden text-[11px] text-slate-500 dark:text-slate-400">
+            Cập nhật: <span className="font-mono">{formatUpdatedAt(stats.updatedAt)}</span>
+          </div>
+        </div>
+
+        {/* 5 Tabs navigation */}
+        <nav aria-label="Điều hướng chức năng chính" className="-mb-px flex gap-1 overflow-x-auto pt-1">
+          {TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onTabChange(tab.id)}
+                className={`group inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-2.5 text-sm font-medium transition ${
+                  isActive
+                    ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
+                    : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                }`}
+              >
+                <Icon
+                  className={`h-4 w-4 ${
+                    isActive
+                      ? 'text-indigo-600 dark:text-indigo-400'
+                      : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300'
+                  }`}
+                />
+                <span className="hidden sm:inline">{tab.label}</span>
+                <span className="sm:hidden">{tab.shortLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}

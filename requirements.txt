@@ -1,0 +1,3 @@
+# Zero mandatory external dependencies — pipeline scripts run on Python 3.11+ stdlib.
+# Optional: requests can be installed for interactive debugging or future extensions.
+requests>=2.32.0

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Web
+web/node_modules/
+web/dist/
+web/.vite/
+web/public/data/
+
+# Temp files from pipeline
+data/generated/.previous_llm_models.json
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.env
+.env.local

@@ -1,0 +1,96 @@
+{
+  "updated_at": "2026-12-08T05:45:24Z",
+  "events": [
+    {
+      "id": "init-20261208054524",
+      "timestamp": "2026-12-08T05:45:24Z",
+      "date": "2026-12-08",
+      "event_type": "initial_sync",
+      "summary": "Khởi tạo radar với 31 Free LLM APIs đang hoạt động",
+      "total_models": 31,
+      "added": [
+        {
+          "id": "openrouter:google/lyria-3-clip-preview",
+          "name": "Google: Lyria 3 Clip Preview",
+          "provider": "OpenRouter",
+          "model_id": "google/lyria-3-clip-preview",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/google/lyria-3-clip-preview"
+        },
+        {
+          "id": "openrouter:google/lyria-3-pro-preview",
+          "name": "Google: Lyria 3 Pro Preview",
+          "provider": "OpenRouter",
+          "model_id": "google/lyria-3-pro-preview",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/google/lyria-3-pro-preview"
+        },
+        {
+          "id": "openrouter:particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1",
+          "provider": "OpenRouter",
+          "model_id": "particle-ai/particle-1:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/particle-ai/particle-1:free"
+        },
+        {
+          "id": "openrouter:stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "provider": "OpenRouter",
+          "model_id": "stealth/tinsel-alpha",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/stealth/tinsel-alpha"
+        },
+        {
+          "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "name": "NVIDIA: Nemotron 3 Ultra",
+          "provider": "OpenRouter",
+          "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "context_length": 1000000,
+          "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3-ultra-550b-a55b:free"
+        },
+        {
+          "id": "openrouter:nvidia/nemotron-3.5-lightning:free",
+          "name": "NVIDIA: Nemotron 3.5 Lightning",
+          "provider": "OpenRouter",
+          "model_id": "nvidia/nemotron-3.5-lightning:free",
+          "context_length": 1000000,
+          "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3.5-lightning:free"
+        },
+        {
+          "id": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+          "name": "NVIDIA: Nemotron 3.5 Super VL",
+          "provider": "OpenRouter",
+          "model_id": "nvidia/nemotron-3.5-super-vl:free",
+          "context_length": 1000000,
+          "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl:free"
+        },
+        {
+          "id": "openrouter:scaledown/toolcall:free",
+          "name": "ScaleDown: Toolcall",
+          "provider": "OpenRouter",
+          "model_id": "scaledown/toolcall:free",
+          "context_length": 1000000,
+          "docs_url": "https://openrouter.ai/models/scaledown/toolcall:free"
+        },
+        {
+          "id": "openrouter:google/gemma-4-26b-a4b-it:free",
+          "name": "Google: Gemma 4 26B A4B",
+          "provider": "OpenRouter",
+          "model_id": "google/gemma-4-26b-a4b-it:free",
+          "context_length": 262144,
+          "docs_url": "https://openrouter.ai/models/google/gemma-4-26b-a4b-it:free"
+        },
+        {
+          "id": "openrouter:google/gemma-4-31b-it:free",
+          "name": "Google: Gemma 4 31B",
+          "provider": "OpenRouter",
+          "model_id": "google/gemma-4-31b-it:free",
+          "context_length": 262144,
+          "docs_url": "https://openrouter.ai/models/google/gemma-4-31b-it:free"
+        }
+      ],
+      "removed": []
+    }
+  ]
+}
