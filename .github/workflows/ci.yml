@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   python-tests:
     name: Python Pipeline & Data Contracts
