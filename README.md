@@ -1,7 +1,11 @@
 # Free AI & Cloud Radar
 
-[![Daily Data Update](https://github.com/OWNER/free-ai-cloud-radar/actions/workflows/update-data.yml/badge.svg)](https://github.com/OWNER/free-ai-cloud-radar/actions/workflows/update-data.yml)
-[![Deploy Web](https://github.com/OWNER/free-ai-cloud-radar/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/OWNER/free-ai-cloud-radar/actions/workflows/deploy-web.yml)
+[![CI](https://github.com/duygiang05/free-ai-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/duygiang05/free-ai-radar/actions/workflows/ci.yml)
+[![Daily Data Update](https://github.com/duygiang05/free-ai-radar/actions/workflows/update-data.yml/badge.svg)](https://github.com/duygiang05/free-ai-radar/actions/workflows/update-data.yml)
+[![Deploy Web](https://github.com/duygiang05/free-ai-radar/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/duygiang05/free-ai-radar/actions/workflows/deploy-web.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
+
+> **Live Demo:** https://duygiang05.github.io/free-ai-radar/
 
 Nền tảng tra cứu **Free LLM API**, **Cloud / Database Free Tier** và **Local AI (Ollama)** vận hành tự động 100% miễn phí (`$0/tháng`) bằng **GitHub Actions + Static Web (React/Vite/Tailwind) + Telegram Bot**.
 

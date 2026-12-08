@@ -20,7 +20,7 @@ PREVIOUS_SNAPSHOT_PATH = GENERATED_DIR / ".previous_llm_models.json"
 
 OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
 REQUEST_TIMEOUT_SECONDS = 15
-USER_AGENT = "FreeAICloudRadar/1.0 (+https://github.com/free-ai-cloud-radar)"
+USER_AGENT = "FreeAICloudRadar/1.0 (+https://github.com/duygiang05/free-ai-radar)"
 
 
 def utc_now_iso() -> str:
