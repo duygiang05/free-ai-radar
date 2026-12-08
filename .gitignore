@@ -20,3 +20,6 @@ data/generated/.previous_llm_models.json
 Thumbs.db
 .env
 .env.local
+
+# Local planning notes
+free_ai_cloud_radar_a_z_implementation_blueprint.md

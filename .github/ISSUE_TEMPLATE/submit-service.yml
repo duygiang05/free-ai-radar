@@ -1,12 +1,12 @@
-name: Đề xuất dịch vụ / model miễn phí mới
-description: Đóng góp Free LLM API, Cloud/Database Free Tier hoặc Local AI model mới vào Radar
+name: Submit a Free AI / Cloud Resource
+description: Propose a new Free LLM API, Cloud/Database Free Tier, or Local Ollama model
 title: "[Submit] "
 labels: ["enhancement", "community-submission"]
 body:
   - type: dropdown
     id: category
     attributes:
-      label: Loại tài nguyên
+      label: Resource Category
       options:
         - Free LLM API
         - Frontend Hosting
@@ -20,15 +20,15 @@ body:
   - type: input
     id: name
     attributes:
-      label: Tên dịch vụ hoặc Model
-      placeholder: "Ví dụ: Groq - Llama 3.3 70B hoặc Neon PostgreSQL"
+      label: Service or Model Name
+      placeholder: "e.g. Groq - Llama 3.3 70B or Neon PostgreSQL"
     validations:
       required: true
 
   - type: input
     id: url
     attributes:
-      label: Link trang chủ / bảng giá / tài liệu API
+      label: Official Pricing / Documentation URL
       placeholder: "https://..."
     validations:
       required: true
@@ -36,22 +36,22 @@ body:
   - type: textarea
     id: free_tier
     attributes:
-      label: Chi tiết hạn mức miễn phí (Free Tier / Rate Limit)
-      placeholder: "Ví dụ: 30 req/min, 1000 req/day, hoặc 500MB storage..."
+      label: Free Tier Limits / Rate Limits
+      placeholder: "e.g. 30 req/min, 1000 req/day, or 500MB storage..."
     validations:
       required: true
 
   - type: checkboxes
     id: constraints
     attributes:
-      label: Điều kiện sinh tồn
+      label: Survival Criteria
       options:
-        - label: Không cần thẻ tín dụng / Visa (No-Card)
-        - label: Không bị ngủ đông (No-Sleep)
-        - label: Tương thích OpenAI SDK (dành cho LLM API)
+        - label: No credit card required (No-Card)
+        - label: Does not auto-sleep / spin down (No-Sleep)
+        - label: OpenAI SDK compatible (for LLM APIs)
 
   - type: textarea
     id: notes
     attributes:
-      label: Ghi chú thêm (tùy chọn)
-      placeholder: "Base URL, model_id, biến môi trường gợi ý..."
+      label: Additional Notes (Optional)
+      placeholder: "Base URL, model_id, recommended env variable..."

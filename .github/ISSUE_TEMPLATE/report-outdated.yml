@@ -1,33 +1,33 @@
-name: Báo lỗi link chết / dịch vụ hết miễn phí
-description: Thông báo khi một model AI hoặc dịch vụ Cloud đã thay đổi hạn mức, yêu cầu thẻ hoặc ngưng miễn phí
+name: Report Outdated Info or Dead Link
+description: Report a broken link, discontinued free tier, or updated rate limit / credit card policy
 title: "[Outdated] "
 labels: ["bug", "outdated-data"]
 body:
   - type: input
     id: service_name
     attributes:
-      label: Tên dịch vụ / Model bị ảnh hưởng
-      placeholder: "Ví dụ: Render Free Tier hoặc openrouter:..."
+      label: Affected Service or Model
+      placeholder: "e.g. Render Free Tier or openrouter:..."
     validations:
       required: true
 
   - type: dropdown
     id: issue_type
     attributes:
-      label: Loại vấn đề
+      label: Issue Type
       options:
-        - Link trang chủ / docs bị chết (404/500)
-        - Đã ngừng gói miễn phí / bắt đầu thu phí
-        - Đã bắt buộc thêm thẻ Visa (requires_card thay đổi)
-        - Đã thay đổi chính sách ngủ đông (has_sleep thay đổi)
-        - Sai hạn mức (Rate limit / Context / Storage)
+        - Dead / broken link (404 / 5xx)
+        - Free tier discontinued or now paid
+        - Credit card requirement changed (requires_card)
+        - Auto-sleep / pause policy changed (has_sleep)
+        - Outdated quota (rate limit, context length, storage)
     validations:
       required: true
 
   - type: textarea
     id: details
     attributes:
-      label: Mô tả chi tiết & thông tin cập nhật mới
-      placeholder: "Dán link thông báo chính thức hoặc mô tả thông tin mới nhất..."
+      label: Details & Official Source
+      placeholder: "Share the official changelog/pricing link and what changed..."
     validations:
       required: true

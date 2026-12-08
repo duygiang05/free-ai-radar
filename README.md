@@ -1,75 +1,69 @@
+<div align="center">
+
 # Free AI & Cloud Radar
 
+**Daily-updated radar for Free LLM APIs, No-Card / No-Sleep Cloud Free Tiers, Ollama Laptop Fit Check & $0 Stack Composer.**
+
+[![Live Website](https://img.shields.io/badge/Live_Demo-GitHub_Pages-4f46e5?style=flat&logo=githubpages&logoColor=white)](https://duygiang05.github.io/free-ai-radar/)
 [![CI](https://github.com/duygiang05/free-ai-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/duygiang05/free-ai-radar/actions/workflows/ci.yml)
 [![Daily Data Update](https://github.com/duygiang05/free-ai-radar/actions/workflows/update-data.yml/badge.svg)](https://github.com/duygiang05/free-ai-radar/actions/workflows/update-data.yml)
 [![Deploy Web](https://github.com/duygiang05/free-ai-radar/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/duygiang05/free-ai-radar/actions/workflows/deploy-web.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
 
-> **Live Demo:** https://duygiang05.github.io/free-ai-radar/
+<br />
 
-Nền tảng tra cứu **Free LLM API**, **Cloud / Database Free Tier** và **Local AI (Ollama)** vận hành tự động 100% miễn phí (`$0/tháng`) bằng **GitHub Actions + Static Web (React/Vite/Tailwind) + Telegram Bot**.
+<a href="https://duygiang05.github.io/free-ai-radar/">
+  <img src="web/public/og-image.png" alt="Free AI & Cloud Radar Preview" width="840" />
+</a>
 
-## Điểm nổi bật
+</div>
 
-1. **Live Auto-Diff & Auto-Prune:** GitHub Actions chạy mỗi ngày lúc `00:00 UTC` để đồng bộ model miễn phí từ OpenRouter và các nhà cung cấp tuyển chọn (Google AI Studio, Groq, GitHub Models, Cerebras, Mistral, Cloudflare Workers AI), gắn nhãn `NEW`, ẩn model hết miễn phí và lưu lịch sử vào `changelog.json`.
-2. **1-Click Drop-in Config:** Copy ngay lệnh `cURL`, `Python (OpenAI SDK)`, hoặc JSON cấu hình cho `Cline` / `Continue.dev` đã điền sẵn `base_url` và `model_id`.
-3. **Bộ lọc Sinh tồn Cloud & DB:** Lọc tức thì dịch vụ **Không cần thẻ Visa (`No-Card`)**, **Không ngủ đông (`No-Sleep`)**, kèm trạng thái kiểm tra link tự động (`alive` / `warning` / `dead`).
-4. **Laptop Fit Check:** Chọn RAM & GPU VRAM của laptop để kiểm tra độ mượt model Ollama (`Mượt GPU` / `Chạy được CPU-RAM` / `Quá tải`), copy lệnh `ollama run`, và nhảy nhanh sang Free Cloud API tương đương khi máy không đủ cấu hình.
-5. **$0 Stack Composer:** Ghép nhanh kiến trúc `Frontend + Backend + Database + Free LLM API`, cảnh báo dịch vụ có ngủ đông và xuất sẵn file `.env.example`.
+---
+
+## Why Free AI & Cloud Radar?
+
+Most curated resource lists are static Markdown pages updated manually. **Free AI & Cloud Radar** is an automated, **$0/month** developer platform powered by **GitHub Actions + Static React/Vite SPA + Optional Telegram Alerts**:
+
+1. **Live Auto-Diff & Auto-Prune:** Runs daily at `00:00 UTC` to sync free LLM models from OpenRouter and curated providers (Google AI Studio, Groq, GitHub Models, Cerebras, Mistral, Cloudflare Workers AI), tags newly added models as `NEW`, removes paid/deprecated ones, and records every change in `changelog.json`.
+2. **1-Click Drop-in Config:** Copy ready-to-run `cURL`, `Python (OpenAI SDK)`, and `Cline / Continue.dev` JSON snippets pre-filled with `base_url` and `model_id`.
+3. **Cloud & DB Survival Filters:** Filter free-tier hosting and databases by **`No Credit Card Required`** and **`No Sleep (No Cold Start)`**, with automated daily link health checks (`alive` / `warning` / `dead`).
+4. **Ollama Laptop Fit Check:** Select your laptop's RAM and GPU VRAM to check quantization recommendations (`Q4_K_M` / `Q8_0`), expected run tier (`Smooth GPU` / `CPU-RAM Offload` / `Overloaded`), copy `ollama run` commands, or jump straight to a free Cloud API fallback.
+5. **$0 Stack Composer:** Combine `Frontend + Backend + Database + Free LLM API` into a zero-cost architecture blueprint with sleep/card bottleneck warnings and an instant `.env.example` generator.
+6. **Shareable URL State & Bilingual UI:** Share filtered views directly via URL query parameters, with Light/Dark theme and `EN / VI` language switcher (English by default).
 
 ---
 
 ## Live Radar Stats
 
 <!-- AUTO-STATS-START -->
-> **Cập nhật tự động gần nhất:** `2026-12-08T05:45:20Z`
-
-| Chỉ số Radar | Giá trị |
-| :--- | :---: |
-| Free LLM APIs hoạt động | **31** (7 providers, **15** `NEW`) |
-| Free Cloud & DB Services | **22** (19 không cần thẻ Visa, 16 không ngủ đông) |
-| Trạng thái Link Cloud (`alive`) | **22/22** |
-| Local AI Models (Ollama) | **16** (1.5B → 70B) |
-
-### Top 10 Free LLM Models mới nhất / nổi bật
-
-| Model | Provider | Context | Tools | Vision | Trạng thái |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| [Google: Lyria 3 Clip Preview](https://openrouter.ai/models/google/lyria-3-clip-preview) | OpenRouter | `1.0M` | — | ✅ | `NEW` |
-| [Google: Lyria 3 Pro Preview](https://openrouter.ai/models/google/lyria-3-pro-preview) | OpenRouter | `1.0M` | — | ✅ | `NEW` |
-| [Particle AI: Particle-1](https://openrouter.ai/models/particle-ai/particle-1:free) | OpenRouter | `1.0M` | ✅ | ✅ | `NEW` |
-| [Tinsel Alpha](https://openrouter.ai/models/stealth/tinsel-alpha) | OpenRouter | `1.0M` | ✅ | ✅ | `NEW` |
-| [NVIDIA: Nemotron 3 Ultra](https://openrouter.ai/models/nvidia/nemotron-3-ultra-550b-a55b:free) | OpenRouter | `1.0M` | ✅ | — | `NEW` |
-| [NVIDIA: Nemotron 3.5 Lightning](https://openrouter.ai/models/nvidia/nemotron-3.5-lightning:free) | OpenRouter | `1.0M` | ✅ | — | `NEW` |
-| [NVIDIA: Nemotron 3.5 Super VL](https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl:free) | OpenRouter | `1.0M` | ✅ | ✅ | `NEW` |
-| [ScaleDown: Toolcall](https://openrouter.ai/models/scaledown/toolcall:free) | OpenRouter | `1.0M` | ✅ | — | `NEW` |
-| [Google: Gemma 4 26B A4B](https://openrouter.ai/models/google/gemma-4-26b-a4b-it:free) | OpenRouter | `262K` | ✅ | ✅ | `NEW` |
-| [Google: Gemma 4 31B](https://openrouter.ai/models/google/gemma-4-31b-it:free) | OpenRouter | `262K` | ✅ | ✅ | `NEW` |
+_Run the Python pipeline to refresh live statistics._
 <!-- AUTO-STATS-END -->
 
 ---
 
-## Cấu trúc dự án
+## Project Structure
 
 ```text
 .
 ├── .github/
-│   ├── ISSUE_TEMPLATE/        # Form cộng đồng đóng góp & báo link lỗi
-│   └── workflows/             # update-data.yml (cron) & deploy-web.yml (Pages)
+│   ├── ISSUE_TEMPLATE/        # Community submission & outdated report forms
+│   ├── workflows/             # ci.yml, update-data.yml (cron), deploy-web.yml (Pages)
+│   ├── dependabot.yml         # Automated dependency updates
+│   └── pull_request_template.md
 ├── data/
 │   ├── manual_llm_providers.json
 │   ├── cloud_services.json
 │   ├── local_models.json
 │   └── generated/             # llm_models.json, cloud_status.json, changelog.json
-├── scripts/                   # Pipeline Python (zero external dependencies)
-└── web/                       # Frontend React + Vite + TypeScript + Tailwind CSS
+├── scripts/                   # Zero-dependency Python 3.11+ data pipeline & pytest suite
+└── web/                       # React + Vite + TypeScript + Tailwind CSS SPA & Vitest suite
 ```
 
 ---
 
-## Chạy thử ở máy local
+## Local Development
 
-### 1. Chạy Data Pipeline (Python 3.11+)
+### 1. Run the Data Pipeline (Python 3.11+)
 
 ```bash
 python scripts/fetch_llm.py
@@ -78,9 +72,15 @@ python scripts/diff_and_notify.py
 python scripts/update_readme.py
 ```
 
-> Lưu ý: Nếu chạy local không có `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID`, script `diff_and_notify.py` sẽ chỉ ghi log và bỏ qua bước gửi Telegram mà không báo lỗi.
+Run Python tests (unit tests + data contract validation):
 
-### 2. Chạy Web Frontend (Node.js 20+)
+```bash
+python -m pytest scripts/tests -v
+```
+
+> Note: When running locally without `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, `diff_and_notify.py` logs the skip gracefully without raising errors.
+
+### 2. Run the Web App (Node.js 20+)
 
 ```bash
 cd web
@@ -88,39 +88,44 @@ npm install
 npm run dev
 ```
 
-Build production:
+Run tests and production build:
 
 ```bash
 cd web
+npm test
 npm run build
 ```
 
 ---
 
-## Hướng dẫn Tự Host ($0/tháng)
+## Self-Hosting ($0/month)
 
-### Cách 1: GitHub Pages (đã cấu hình sẵn)
-1. Fork repo này về tài khoản GitHub của bạn.
-2. Vào **Settings → Pages → Source** chọn **GitHub Actions**.
-3. Vào **Settings → Actions → General → Workflow permissions** bật **Read and write permissions** để workflow `update-data.yml` có quyền auto-commit dữ liệu mỗi ngày.
-4. Chạy tay workflow **Update Free AI & Cloud Data** trong tab **Actions** để kiểm tra lần đầu.
+### Option 1: GitHub Pages (Pre-configured)
+1. Fork this repository.
+2. Go to **Settings → Pages → Source** and select **GitHub Actions**.
+3. Go to **Settings → Actions → General → Workflow permissions** and enable **Read and write permissions** so the daily cron workflow can auto-commit updated JSON snapshots.
+4. Run **Update Free AI & Cloud Data** and **Deploy Web to GitHub Pages** manually from the **Actions** tab to verify your first deploy.
 
-### Cách 2: Cloudflare Pages
-1. Kết nối repo GitHub trong Cloudflare Dashboard → **Workers & Pages → Create → Pages**.
-2. Cấu hình build:
+### Option 2: Cloudflare Pages
+1. Connect your forked repository in Cloudflare Dashboard → **Workers & Pages → Create → Pages**.
+2. Set build configuration:
    - **Root directory:** `web`
-   - **Build command:** `npm run build` (script `prebuild` tự động copy `../data` vào `web/public/data`)
+   - **Build command:** `npm run build` (`prebuild` automatically syncs `../data` into `web/public/data`)
    - **Build output directory:** `dist`
 
-### Cấu hình Telegram Bot Notification (Tùy chọn)
-1. Tạo bot qua `@BotFather` để lấy `TELEGRAM_BOT_TOKEN`.
-2. Thêm bot làm Admin vào Telegram Channel của bạn và lấy `TELEGRAM_CHAT_ID` (ví dụ `@your_channel` hoặc `-100xxxxxxxxxx`).
-3. Vào GitHub Repo → **Settings → Secrets and variables → Actions** → thêm 2 Repository Secrets:
+### Optional: Telegram Notifications
+1. Create a bot via `@BotFather` to get `TELEGRAM_BOT_TOKEN`.
+2. Add the bot as an Admin to your Telegram channel and obtain `TELEGRAM_CHAT_ID` (e.g., `@your_channel` or `-100xxxxxxxxxx`).
+3. Add both as Repository Secrets under **Settings → Secrets and variables → Actions**:
    - `TELEGRAM_BOT_TOKEN`
    - `TELEGRAM_CHAT_ID`
 
 ---
 
-## Đóng góp
+## Contributing
 
-Phát hiện model AI miễn phí mới hoặc dịch vụ Cloud vừa đổi chính sách? Hãy mở Issue bằng biểu mẫu có sẵn trong `.github/ISSUE_TEMPLATE/` hoặc gửi Pull Request trực tiếp vào `data/`.
+Found a new free LLM API, a no-card cloud tier, or an outdated limit? See [CONTRIBUTING.md](CONTRIBUTING.md) or open an issue using the templates in `.github/ISSUE_TEMPLATE/`.
+
+## License
+
+Released under the [MIT License](LICENSE).

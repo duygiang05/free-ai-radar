@@ -1,33 +1,33 @@
-# Đóng góp cho Free AI & Cloud Radar
+# Contributing to Free AI & Cloud Radar
 
-Cảm ơn bạn đã quan tâm đóng góp cho **Free AI & Cloud Radar**! Mọi đóng góp — từ đề xuất Free LLM API mới, cập nhật chính sách Cloud/DB đến cải thiện giao diện web — đều được chào đón.
+Thank you for contributing to **Free AI & Cloud Radar**! Whether you are submitting a new free LLM API, updating cloud free-tier limits, or improving the web app, every contribution helps developers build on a `$0` budget.
 
-## Cách đóng góp nhanh nhất
+## Quick Ways to Contribute
 
-### 1. Không cần viết code (Mở Issue)
-- **Đề xuất dịch vụ / model mới:** Dùng template [Submit Service](https://github.com/duygiang05/free-ai-radar/issues/new?template=submit-service.yml).
-- **Báo link chết hoặc dịch vụ hết miễn phí:** Dùng template [Report Outdated](https://github.com/duygiang05/free-ai-radar/issues/new?template=report-outdated.yml).
+### 1. Open an Issue (No Code Required)
+- **Submit a new free resource:** Use the [Submit Service](https://github.com/duygiang05/free-ai-radar/issues/new?template=submit-service.yml) template.
+- **Report a dead link or changed pricing:** Use the [Report Outdated](https://github.com/duygiang05/free-ai-radar/issues/new?template=report-outdated.yml) template.
 
-### 2. Gửi Pull Request trực tiếp vào dữ liệu (`data/`)
-Các file nguồn cộng đồng có thể chỉnh sửa trực tiếp:
-- `data/manual_llm_providers.json`: Thêm Free LLM API không có pricing endpoint công khai (Groq, Gemini, GitHub Models, Cerebras, Mistral...).
-- `data/cloud_services.json`: Thêm dịch vụ Frontend/Backend/Database/Storage miễn phí. Bắt buộc kiểm chứng chính xác 2 cờ `requires_card` và `has_sleep`.
-- `data/local_models.json`: Thêm model Ollama phổ biến kèm mức `min_vram_gb`, `min_ram_gb` và `cloud_fallback_model_id`.
+### 2. Submit a Pull Request to `data/`
+Editable community data sources:
+- `data/manual_llm_providers.json`: Free LLM APIs without a public zero-pricing discovery endpoint (Groq, Google AI Studio, GitHub Models, Cerebras, Mistral, Cloudflare Workers AI, etc.).
+- `data/cloud_services.json`: Curated free-tier Frontend, Backend, Database, and Storage/Auth services. Please verify both `requires_card` and `has_sleep` accurately.
+- `data/local_models.json`: Popular Ollama models with `min_vram_gb`, `min_ram_gb`, and `cloud_fallback_model_id`.
 
-> **Lưu ý:** Không cần sửa tay các file trong `data/generated/` — GitHub Actions và script pipeline sẽ tự sinh lại.
+> **Note:** Do not manually edit files inside `data/generated/`. They are regenerated automatically by the Python pipeline and GitHub Actions.
 
-## Chạy kiểm thử local trước khi mở PR
+## Local Verification Before Opening a PR
 
-### Kiểm tra Python Data Pipeline
+### Python Pipeline & Data Contracts
 ```bash
-python -m pytest scripts/tests
+python -m pytest scripts/tests -v
 python scripts/fetch_llm.py
 python scripts/check_cloud_links.py
 python scripts/diff_and_notify.py
 python scripts/update_readme.py
 ```
 
-### Kiểm tra Web Frontend
+### Web Frontend
 ```bash
 cd web
 npm install
@@ -35,10 +35,11 @@ npm test
 npm run build
 ```
 
-## Quy ước Commit
-Khuyến khích dùng [Conventional Commits](https://www.conventionalcommits.org/):
-- `feat(web): ...` — Tính năng mới cho giao diện web
-- `feat(data): ...` — Thêm model/dịch vụ miễn phí mới
-- `fix(pipeline): ...` — Sửa lỗi script Python
-- `test(ci): ...` — Thêm hoặc cập nhật kiểm thử
-- `docs: ...` — Cập nhật tài liệu
+## Commit Guidelines
+
+Please follow [Conventional Commits](https://www.conventionalcommits.org/):
+- `feat(web): ...` — New frontend feature
+- `feat(data): ...` — New free model or cloud service
+- `fix(pipeline): ...` — Bug fix in Python pipeline scripts
+- `test(ci): ...` — New or updated tests / CI workflow
+- `docs: ...` — Documentation updates
