@@ -1,0 +1,57 @@
+name: CI Quality Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  python-tests:
+    name: Python Pipeline & Data Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Syntax check Python scripts
+        run: python -m py_compile scripts/*.py
+
+      - name: Run Python unit & data contract tests
+        run: python -m pytest scripts/tests -v
+
+  web-tests:
+    name: Web Unit Tests, Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Run Vitest unit tests
+        working-directory: web
+        run: npm test
+
+      - name: Typecheck & Production Build
+        working-directory: web
+        run: npm run build
