@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duygiang05.github.io/free-ai-radar/sitemap.xml
