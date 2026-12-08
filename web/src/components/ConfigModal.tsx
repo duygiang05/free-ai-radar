@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Code2, Copy, ExternalLink, Terminal, Wrench, X } from 'lucide-react';
-import type { LlmModel } from '../types/radar';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language, LlmModel } from '../types/radar';
 import {
   formatContextLength,
   generateCodingToolJson,
@@ -11,14 +12,16 @@ import {
 
 interface ConfigModalProps {
   model: LlmModel | null;
+  lang: Language;
   onClose: () => void;
 }
 
 type SnippetTab = 'curl' | 'python' | 'json';
 
-export function ConfigModal({ model, onClose }: ConfigModalProps) {
+export function ConfigModal({ model, lang, onClose }: ConfigModalProps) {
   const [activeTab, setActiveTab] = useState<SnippetTab>('curl');
   const [copied, setCopied] = useState(false);
+  const t = TRANSLATIONS[lang];
 
   useEffect(() => {
     if (!model) return;
@@ -46,19 +49,16 @@ export function ConfigModal({ model, onClose }: ConfigModalProps) {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(snippet);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for non-HTTPS local preview if clipboard API is restricted
       const textarea = document.createElement('textarea');
       textarea.value = snippet;
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand('copy');
       document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
@@ -103,7 +103,7 @@ export function ConfigModal({ model, onClose }: ConfigModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng modal"
+            aria-label={t.modal.close}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -172,7 +172,7 @@ export function ConfigModal({ model, onClose }: ConfigModalProps) {
             }`}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? 'Đã copy!' : 'Copy 1 chạm'}
+            {copied ? t.modal.copied : t.modal.copyOneClick}
           </button>
         </div>
 
@@ -184,11 +184,12 @@ export function ConfigModal({ model, onClose }: ConfigModalProps) {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
             <div>
-              Cần tạo khóa miễn phí và đặt biến môi trường{' '}
+              {t.modal.envHintPrefix}{' '}
               <code className="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                 {envVar}
               </code>
-              . Hạn mức: <span className="font-medium text-slate-800 dark:text-slate-200">{model.rate_limit}</span>
+              . {t.modal.rateLimitLabel}{' '}
+              <span className="font-medium text-slate-800 dark:text-slate-200">{model.rate_limit}</span>
             </div>
 
             {model.docs_url && (
@@ -198,7 +199,7 @@ export function ConfigModal({ model, onClose }: ConfigModalProps) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
               >
-                Lấy API Key &amp; Docs
+                {t.modal.getKeyAndDocs}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}

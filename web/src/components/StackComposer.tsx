@@ -10,16 +10,20 @@ import {
   MoonStar,
   Sparkles,
 } from 'lucide-react';
-import type { CloudService, LlmModel } from '../types/radar';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { CloudService, Language, LlmModel } from '../types/radar';
 import { generateStackEnvExample } from '../utils/codeSnippets';
 import { getStringParam, updateUrlParams } from '../utils/urlState';
 
 interface StackComposerProps {
   cloudServices: CloudService[];
   llmModels: LlmModel[];
+  lang: Language;
 }
 
-export function StackComposer({ cloudServices, llmModels }: StackComposerProps) {
+export function StackComposer({ cloudServices, llmModels, lang }: StackComposerProps) {
+  const t = TRANSLATIONS[lang];
+
   const frontends = useMemo(
     () => cloudServices.filter((s) => s.category === 'Frontend Hosting'),
     [cloudServices],
@@ -39,7 +43,6 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
   const [llmId, setLlmId] = useState<string>(() => getStringParam('llm', ''));
   const [copied, setCopied] = useState(false);
 
-  // Initialize defaults once datasets arrive (validating any ID from URL)
   useEffect(() => {
     if ((!frontendId || !frontends.some((f) => f.id === frontendId)) && frontends[0]) {
       setFrontendId(frontends[0].id);
@@ -121,18 +124,17 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
           <div className="flex items-center gap-2">
             <Layers className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Chọn 4 mảnh ghép cho Stack $0/tháng
+              {t.composer.selectorTitle}
             </h2>
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Tất cả lựa chọn được đồng bộ trực tiếp từ dữ liệu thật của Radar.
+            {t.composer.selectorSubtitle}
           </p>
 
           <div className="mt-5 space-y-4">
-            {/* Frontend */}
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                1. Frontend Hosting
+                {t.composer.stepFrontend}
               </label>
               <select
                 value={frontendId}
@@ -147,10 +149,9 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
               </select>
             </div>
 
-            {/* Backend */}
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                2. Backend Hosting
+                {t.composer.stepBackend}
               </label>
               <select
                 value={backendId}
@@ -159,16 +160,16 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
               >
                 {backends.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} {s.has_sleep ? '(Có ngủ đông)' : '(No-Sleep)'} {s.requires_card ? '· Cần thẻ' : ''}
+                    {s.name} ({s.has_sleep ? t.composer.hasSleepTag : t.composer.noSleepTag})
+                    {s.requires_card ? ` · ${t.composer.cardTag}` : ''}
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Database */}
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                3. Database Free Tier
+                {t.composer.stepDatabase}
               </label>
               <select
                 value={databaseId}
@@ -177,16 +178,15 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
               >
                 {databases.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} ({s.sub_type}) {s.has_sleep ? '· Có ngủ đông' : '· No-Sleep'}
+                    {s.name} ({s.sub_type}) · {s.has_sleep ? t.composer.hasSleepTag : t.composer.noSleepTag}
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* LLM API */}
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                4. Free LLM API
+                {t.composer.stepLlm}
               </label>
               <select
                 value={llmId}
@@ -202,10 +202,9 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
             </div>
           </div>
 
-          {/* Preset Quick Combos */}
           <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Combo gợi ý 1 chạm
+              {t.composer.presetsHeading}
             </p>
             <div className="flex flex-wrap gap-2">
               <button
@@ -219,7 +218,7 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
                 }}
                 className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
               >
-                Zero-Sleep &amp; Zero-Card
+                {t.composer.presetZeroSleep}
               </button>
               <button
                 type="button"
@@ -232,7 +231,7 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
                 }}
                 className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
               >
-                Đồ án Full-stack Postgres
+                {t.composer.presetFullstack}
               </button>
             </div>
           </div>
@@ -241,21 +240,19 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
 
       {/* Right: Blueprint Summary + Bottleneck Checks + .env.example */}
       <div className="space-y-4 lg:col-span-7">
-        {/* Architecture Card */}
         <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
                 <Sparkles className="h-3 w-3" />
-                Chi phí ước tính: $0 / tháng
+                {t.composer.costBadge}
               </span>
               <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                Thẻ Kiến Trúc Stack của bạn
+                {t.composer.blueprintTitle}
               </h3>
             </div>
           </div>
 
-          {/* 4-tier visual summary */}
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Frontend</div>
@@ -298,13 +295,12 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
             </div>
           </div>
 
-          {/* Bottleneck & Risk Analysis */}
           <div className="mt-4 space-y-2">
             {sleepWarnings.length === 0 && cardWarnings.length === 0 ? (
               <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <div>
-                  <strong>Kiến trúc tối ưu sinh tồn:</strong> Không thành phần nào bị ngủ đông (No-Sleep) và hoàn toàn không yêu cầu thẻ tín dụng (No-Card).
+                  <strong>{t.composer.optimalNoticeTitle}</strong> {t.composer.optimalNoticeDesc}
                 </div>
               </div>
             ) : (
@@ -316,7 +312,7 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
                   >
                     <MoonStar className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                     <div>
-                      <strong>Cảnh báo ngủ đông ({svc.name}):</strong> {svc.sleep_note}
+                      <strong>{t.composer.sleepWarningTitle(svc.name)}</strong> {svc.sleep_note}
                     </div>
                   </div>
                 ))}
@@ -328,7 +324,7 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
                   >
                     <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                     <div>
-                      <strong>Yêu cầu thẻ Visa/Master ({svc.name}):</strong> Cần xác minh thẻ khi khởi tạo tài khoản. Nếu không có thẻ, hãy đổi sang dịch vụ có nhãn No-Card.
+                      <strong>{t.composer.cardWarningTitle(svc.name)}</strong> {t.composer.cardWarningDesc}
                     </div>
                   </div>
                 ))}
@@ -339,8 +335,8 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
               <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                 <div>
-                  <strong>Lưu ý Rate Limit AI:</strong> {selectedLlm.name} có giới hạn{' '}
-                  <span className="font-medium text-slate-800 dark:text-slate-200">{selectedLlm.rate_limit}</span>. Nên thêm retry/fallback sang provider miễn phí thứ 2 nếu gặp HTTP 429.
+                  <strong>{t.composer.rateLimitNoteTitle}</strong>{' '}
+                  {t.composer.rateLimitNoteBody(selectedLlm.name, selectedLlm.rate_limit)}
                 </div>
               </div>
             )}
@@ -360,7 +356,7 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Download className="h-3.5 w-3.5" />
-                Tải file
+                {t.composer.downloadBtn}
               </button>
               <button
                 type="button"
@@ -370,7 +366,7 @@ export function StackComposer({ cloudServices, llmModels }: StackComposerProps) 
                 }`}
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? 'Đã copy .env.example' : 'Copy .env.example'}
+                {copied ? t.composer.copiedEnvBtn : t.composer.copyEnvBtn}
               </button>
             </div>
           </div>

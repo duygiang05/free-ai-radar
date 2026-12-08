@@ -1,7 +1,7 @@
 {
   "name": "Free AI & Cloud Radar",
   "short_name": "Free AI Radar",
-  "description": "Tra cứu Free LLM API, Cloud/Database không cần thẻ Visa, Laptop Fit Check (Ollama) và ghép kiến trúc $0/tháng.",
+  "description": "Daily-updated radar for Free LLM APIs, No-Card/No-Sleep Cloud Free Tiers, Ollama Laptop Fit Check & $0 Stack Composer.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8fafc",

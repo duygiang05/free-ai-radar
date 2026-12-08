@@ -7,12 +7,14 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
-import type { CloudCategory, CloudService, CloudStatusDataset } from '../types/radar';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { CloudCategory, CloudService, CloudStatusDataset, Language } from '../types/radar';
 import { getBoolParam, getStringParam, updateUrlParams } from '../utils/urlState';
 
 interface CloudDirectoryProps {
   services: CloudService[];
   statusData: CloudStatusDataset | null;
+  lang: Language;
 }
 
 const CATEGORIES: ('ALL' | CloudCategory)[] = [
@@ -23,15 +25,8 @@ const CATEGORIES: ('ALL' | CloudCategory)[] = [
   'Storage & Auth',
 ];
 
-const CATEGORY_LABELS: Record<'ALL' | CloudCategory, string> = {
-  ALL: 'Tất cả dịch vụ',
-  'Frontend Hosting': 'Frontend',
-  'Backend Hosting': 'Backend',
-  Database: 'Database',
-  'Storage & Auth': 'Storage & Auth',
-};
-
-export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
+export function CloudDirectory({ services, statusData, lang }: CloudDirectoryProps) {
+  const t = TRANSLATIONS[lang];
   const [category, setCategory] = useState<'ALL' | CloudCategory>(() => {
     const raw = getStringParam('cat', 'ALL');
     return (CATEGORIES as string[]).includes(raw) ? (raw as 'ALL' | CloudCategory) : 'ALL';
@@ -76,7 +71,6 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
       {/* Survival Filters Card */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          {/* Category pills */}
           <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -91,20 +85,19 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                   }`}
                 >
-                  {CATEGORY_LABELS[cat]}
+                  {t.cloud.categories[cat]}
                 </button>
               );
             })}
           </div>
 
-          {/* Search */}
           <div className="relative w-full md:w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm Postgres, Docker, S3, Auth..."
+              placeholder={t.cloud.searchPlaceholder}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
@@ -133,10 +126,10 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
               </div>
               <div>
                 <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Chỉ hiện Không cần thẻ Visa
+                  {t.cloud.noCardTitle}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Đăng ký bằng email/GitHub, không lo bị trừ tiền oan
+                  {t.cloud.noCardDesc}
                 </div>
               </div>
             </div>
@@ -170,10 +163,10 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
               </div>
               <div>
                 <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Chỉ hiện Không ngủ đông (No Sleep)
+                  {t.cloud.noSleepTitle}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Tránh cold start 30–50s khi demo đồ án hoặc chạy production nhỏ
+                  {t.cloud.noSleepDesc}
                 </div>
               </div>
             </div>
@@ -199,7 +192,7 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
-              Hỗ trợ PostgreSQL
+              {t.cloud.postgresFilter}
             </button>
             <button
               type="button"
@@ -210,12 +203,12 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
-              Custom Domain miễn phí
+              {t.cloud.customDomainFilter}
             </button>
           </div>
 
           <span className="text-slate-500 dark:text-slate-400">
-            Đang hiện <strong className="text-slate-900 dark:text-white">{filtered.length}</strong> / {services.length} dịch vụ
+            {t.cloud.showingCount(filtered.length, services.length)}
           </span>
         </div>
       </div>
@@ -223,9 +216,7 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
       {/* Services Grid */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Không có dịch vụ nào thỏa mãn tất cả bộ lọc hiện tại.
-          </p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{t.cloud.emptyState}</p>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -240,7 +231,7 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                   : 'bg-rose-500';
             const statusTitle = health
               ? `${status.toUpperCase()} — ${health.note} (${health.latency_ms}ms)`
-              : 'Chưa kiểm tra link';
+              : t.cloud.statusUnknown;
 
             return (
               <article
@@ -266,7 +257,13 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                       className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                     >
                       <span className={`h-2 w-2 rounded-full ${dotClass}`} />
-                      <span>{status === 'alive' ? 'Online' : status === 'warning' ? 'Check' : 'Down'}</span>
+                      <span>
+                        {status === 'alive'
+                          ? t.cloud.statusOnline
+                          : status === 'warning'
+                            ? t.cloud.statusCheck
+                            : t.cloud.statusDown}
+                      </span>
                     </div>
                   </div>
 
@@ -275,24 +272,24 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                     {!svc.requires_card ? (
                       <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
                         <ShieldCheck className="h-3 w-3" />
-                        No-Card
+                        {t.cloud.badgeNoCard}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
                         <CreditCard className="h-3 w-3" />
-                        Cần thẻ Visa
+                        {t.cloud.badgeCardRequired}
                       </span>
                     )}
 
                     {!svc.has_sleep ? (
                       <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/30">
                         <Zap className="h-3 w-3" />
-                        No-Sleep
+                        {t.cloud.badgeNoSleep}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
                         <MoonStar className="h-3 w-3" />
-                        Có ngủ đông
+                        {t.cloud.badgeHasSleep}
                       </span>
                     )}
                   </div>
@@ -316,7 +313,7 @@ export function CloudDirectory({ services, statusData }: CloudDirectoryProps) {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
                   >
-                    Xem Pricing
+                    {t.cloud.viewPricing}
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>

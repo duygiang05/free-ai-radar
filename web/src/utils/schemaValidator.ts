@@ -45,7 +45,7 @@ export function parseLlmDataset(raw: unknown): LlmDataset | null {
       model_id: modelId,
       base_url: asString(item.base_url),
       context_length: asNumber(item.context_length, 0),
-      rate_limit: asString(item.rate_limit, 'Xem tài liệu nhà cung cấp'),
+      rate_limit: asString(item.rate_limit, 'See provider docs'),
       openai_compatible: asBoolean(item.openai_compatible, true),
       supports_tools: asBoolean(item.supports_tools, false),
       supports_vision: asBoolean(item.supports_vision, false),

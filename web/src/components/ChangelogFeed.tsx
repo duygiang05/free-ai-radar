@@ -1,20 +1,21 @@
 import { Calendar, ExternalLink, MinusCircle, PlusCircle, Sparkles } from 'lucide-react';
-import type { ChangelogDataset } from '../types/radar';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { ChangelogDataset, Language } from '../types/radar';
 import { formatContextLength } from '../utils/codeSnippets';
 
 interface ChangelogFeedProps {
   changelog: ChangelogDataset | null;
+  lang: Language;
 }
 
-export function ChangelogFeed({ changelog }: ChangelogFeedProps) {
+export function ChangelogFeed({ changelog, lang }: ChangelogFeedProps) {
+  const t = TRANSLATIONS[lang];
   const events = changelog?.events ?? [];
 
   if (events.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Chưa có sự kiện biến động nào trong changelog.json. Hãy chạy pipeline tự động để khởi tạo dữ liệu.
-        </p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{t.changelog.emptyState}</p>
       </div>
     );
   }
@@ -24,15 +25,11 @@ export function ChangelogFeed({ changelog }: ChangelogFeedProps) {
       <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Live Changelog — Biến động Free LLM Models
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Tự động so sánh dữ liệu mỗi ngày lúc 00:00 UTC bởi GitHub Actions (lưu tối đa 50 đợt gần nhất).
-            </p>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">{t.changelog.title}</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t.changelog.subtitle}</p>
           </div>
           <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-            {events.length} sự kiện
+            {t.changelog.eventCount(events.length)}
           </span>
         </div>
       </div>
@@ -53,25 +50,27 @@ export function ChangelogFeed({ changelog }: ChangelogFeedProps) {
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                   <Sparkles className="h-3 w-3" />
-                  {evt.event_type === 'initial_sync' ? 'Khởi tạo Radar' : 'Auto-Diff'}
+                  {evt.event_type === 'initial_sync'
+                    ? t.changelog.initialSyncBadge
+                    : t.changelog.autoDiffBadge}
                 </span>
               </div>
 
               <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                Tổng hoạt động: <strong className="text-slate-900 dark:text-white">{evt.total_models}</strong>
+                {t.changelog.totalActive}{' '}
+                <strong className="text-slate-900 dark:text-white">{evt.total_models}</strong>
               </span>
             </div>
 
             <p className="mt-2 text-sm font-medium text-slate-800 dark:text-slate-200">{evt.summary}</p>
 
-            {/* Added Models */}
             {evt.added.length > 0 && (
               <div className="mt-4">
                 <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                   <PlusCircle className="h-4 w-4" />
                   {evt.event_type === 'initial_sync'
-                    ? `Model nổi bật lúc khởi tạo (${evt.added.length})`
-                    : `Model miễn phí vừa thêm (${evt.added.length})`}
+                    ? t.changelog.initialAddedHeading(evt.added.length)
+                    : t.changelog.diffAddedHeading(evt.added.length)}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {evt.added.map((m) => (
@@ -94,12 +93,11 @@ export function ChangelogFeed({ changelog }: ChangelogFeedProps) {
               </div>
             )}
 
-            {/* Removed Models */}
             {evt.removed.length > 0 && (
               <div className="mt-4">
                 <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-400">
                   <MinusCircle className="h-4 w-4" />
-                  Model vừa gỡ / chuyển sang thu phí ({evt.removed.length})
+                  {t.changelog.removedHeading(evt.removed.length)}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {evt.removed.map((m) => (

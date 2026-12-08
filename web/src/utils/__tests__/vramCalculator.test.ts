@@ -47,10 +47,13 @@ describe('evaluateLocalModelFit', () => {
     expect(res.recommendedQuant).toBe('Q8_0');
   });
 
-  it('returns playable on CPU/RAM when no GPU but sufficient RAM', () => {
-    const res = evaluateLocalModelFit(sampleLocalModel, 16, 0, sampleCloudModels);
-    expect(res.status).toBe('playable');
-    expect(res.headline).toContain('CPU / RAM');
+  it('returns playable on CPU/RAM when no GPU but sufficient RAM (EN default & VI)', () => {
+    const resEn = evaluateLocalModelFit(sampleLocalModel, 16, 0, sampleCloudModels);
+    expect(resEn.status).toBe('playable');
+    expect(resEn.headline).toContain('Playable (CPU / RAM)');
+
+    const resVi = evaluateLocalModelFit(sampleLocalModel, 16, 0, sampleCloudModels, 'vi');
+    expect(resVi.headline).toContain('Chạy được');
   });
 
   it('returns overloaded with matched cloud fallback when hardware is insufficient', () => {

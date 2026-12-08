@@ -1,6 +1,12 @@
-import type { TabId } from '../types/radar';
+import type { Language, TabId } from '../types/radar';
 
 const VALID_TABS: readonly TabId[] = ['llm', 'cloud', 'laptop', 'composer', 'changelog'];
+
+export function getLangFromUrl(search?: string): Language | null {
+  const raw = getSearchParams(search).get('lang');
+  if (raw === 'en' || raw === 'vi') return raw;
+  return null;
+}
 
 export function getSearchParams(search?: string): URLSearchParams {
   if (typeof search === 'string') return new URLSearchParams(search);

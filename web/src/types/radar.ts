@@ -2,6 +2,8 @@ export type TabId = 'llm' | 'cloud' | 'laptop' | 'composer' | 'changelog';
 
 export type ThemeMode = 'light' | 'dark';
 
+export type Language = 'en' | 'vi';
+
 export interface LlmModel {
   id: string;
   provider: string;

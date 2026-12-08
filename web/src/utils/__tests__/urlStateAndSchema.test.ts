@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { parseCloudServices, parseLlmDataset, parseLocalModels } from '../schemaValidator';
-import { getBoolParam, getNumberParam, getTabFromUrl } from '../urlState';
+import { getBoolParam, getLangFromUrl, getNumberParam, getTabFromUrl } from '../urlState';
 
 describe('urlState helpers', () => {
-  it('parses valid tabs and falls back to llm on unknown tab', () => {
+  it('parses valid tabs and language params safely', () => {
     expect(getTabFromUrl('?tab=cloud')).toBe('cloud');
     expect(getTabFromUrl('?tab=laptop')).toBe('laptop');
     expect(getTabFromUrl('?tab=invalid')).toBe('llm');
     expect(getTabFromUrl('')).toBe('llm');
+    expect(getLangFromUrl('?lang=vi')).toBe('vi');
+    expect(getLangFromUrl('?lang=en')).toBe('en');
+    expect(getLangFromUrl('?lang=jp')).toBeNull();
   });
 
   it('parses boolean and bounded numeric params safely', () => {

@@ -11,34 +11,35 @@ import {
   OctagonX,
   Terminal,
 } from 'lucide-react';
-import type { LlmModel, LocalModel } from '../types/radar';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language, LlmModel, LocalModel } from '../types/radar';
 import { getNumberParam, getStringParam, updateUrlParams } from '../utils/urlState';
 import {
   evaluateLocalModelFit,
+  getVramOptions,
   RAM_OPTIONS,
-  VRAM_OPTIONS,
+  VRAM_VALUES,
   type FitStatus,
 } from '../utils/vramCalculator';
 
 interface LaptopFitCheckProps {
   localModels: LocalModel[];
   cloudModels: LlmModel[];
+  lang: Language;
   onOpenCloudFallback: (model: LlmModel) => void;
 }
 
 export function LaptopFitCheck({
   localModels,
   cloudModels,
+  lang,
   onOpenCloudFallback,
 }: LaptopFitCheckProps) {
+  const t = TRANSLATIONS[lang];
+  const vramOptions = useMemo(() => getVramOptions(lang), [lang]);
+
   const [ramGb, setRamGb] = useState<number>(() => getNumberParam('ram', 16, RAM_OPTIONS));
-  const [vramGb, setVramGb] = useState<number>(() =>
-    getNumberParam(
-      'vram',
-      6,
-      VRAM_OPTIONS.map((v) => v.value),
-    ),
-  );
+  const [vramGb, setVramGb] = useState<number>(() => getNumberParam('vram', 6, VRAM_VALUES));
   const [statusFilter, setStatusFilter] = useState<'all' | FitStatus>(() => {
     const raw = getStringParam('fit', 'all');
     return raw === 'smooth' || raw === 'playable' || raw === 'overloaded' ? raw : 'all';
@@ -54,8 +55,8 @@ export function LaptopFitCheck({
   }, [ramGb, vramGb, statusFilter]);
 
   const evaluations = useMemo(
-    () => localModels.map((m) => evaluateLocalModelFit(m, ramGb, vramGb, cloudModels)),
-    [localModels, ramGb, vramGb, cloudModels],
+    () => localModels.map((m) => evaluateLocalModelFit(m, ramGb, vramGb, cloudModels, lang)),
+    [localModels, ramGb, vramGb, cloudModels, lang],
   );
 
   const counts = useMemo(
@@ -93,12 +94,8 @@ export function LaptopFitCheck({
       <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Chọn cấu hình Laptop / PC của bạn
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Hệ thống tự tính mức lượng tử hóa (Q4_K_M / Q8_0), lệnh Ollama 1 chạm và gợi ý Free Cloud API nếu quá tải.
-            </p>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">{t.laptop.title}</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t.laptop.subtitle}</p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
             <Cpu className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -107,11 +104,10 @@ export function LaptopFitCheck({
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          {/* RAM selector */}
           <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
             <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <HardDrive className="h-3.5 w-3.5" />
-              Dung lượng RAM hệ thống
+              {t.laptop.ramHeading}
             </div>
             <div className="grid grid-cols-4 gap-2">
               {RAM_OPTIONS.map((val) => {
@@ -134,14 +130,13 @@ export function LaptopFitCheck({
             </div>
           </div>
 
-          {/* GPU VRAM selector */}
           <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
             <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <Cpu className="h-3.5 w-3.5" />
-              Dung lượng GPU VRAM (RTX / Apple Unified)
+              {t.laptop.vramHeading}
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {VRAM_OPTIONS.map((opt) => {
+              {vramOptions.map((opt) => {
                 const active = vramGb === opt.value;
                 return (
                   <button
@@ -173,7 +168,7 @@ export function LaptopFitCheck({
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
             }`}
           >
-            Tất cả ({evaluations.length})
+            {t.laptop.filterAll(evaluations.length)}
           </button>
 
           <button
@@ -186,7 +181,7 @@ export function LaptopFitCheck({
             }`}
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Chạy mượt GPU ({counts.smooth})
+            {t.laptop.filterSmooth(counts.smooth)}
           </button>
 
           <button
@@ -199,7 +194,7 @@ export function LaptopFitCheck({
             }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" />
-            Chạy được CPU/RAM ({counts.playable})
+            {t.laptop.filterPlayable(counts.playable)}
           </button>
 
           <button
@@ -212,7 +207,7 @@ export function LaptopFitCheck({
             }`}
           >
             <OctagonX className="h-3.5 w-3.5" />
-            Quá tải ({counts.overloaded})
+            {t.laptop.filterOverloaded(counts.overloaded)}
           </button>
         </div>
       </div>
@@ -242,7 +237,9 @@ export function LaptopFitCheck({
                     <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-slate-400">
                       <span>{model.params_b}B params</span>
                       <span>·</span>
-                      <span>Gợi ý: {recommendedQuant}</span>
+                      <span>
+                        {t.laptop.recommendedLabel} {recommendedQuant}
+                      </span>
                     </div>
                   </div>
 
@@ -253,16 +250,15 @@ export function LaptopFitCheck({
                   </span>
                 </div>
 
-                {/* Hardware specs */}
                 <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-2.5 text-xs dark:bg-slate-950/70">
                   <div>
-                    <span className="text-slate-400">VRAM tối thiểu</span>
+                    <span className="text-slate-400">{t.laptop.minVram}</span>
                     <div className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                       {model.min_vram_gb} GB
                     </div>
                   </div>
                   <div>
-                    <span className="text-slate-400">RAM tối thiểu</span>
+                    <span className="text-slate-400">{t.laptop.minRam}</span>
                     <div className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                       {model.min_ram_gb} GB
                     </div>
@@ -272,7 +268,8 @@ export function LaptopFitCheck({
                 <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{detail}</p>
 
                 <div className="mt-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Tốc độ ước tính: <span className="font-mono text-slate-800 dark:text-slate-200">{speedEstimate}</span>
+                  {t.laptop.estSpeed}{' '}
+                  <span className="font-mono text-slate-800 dark:text-slate-200">{speedEstimate}</span>
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -288,7 +285,6 @@ export function LaptopFitCheck({
               </div>
 
               <div className="mt-4 space-y-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-                {/* Ollama Command Copy */}
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-900 px-3 py-2 text-slate-100 dark:border-slate-700 dark:bg-slate-950">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Terminal className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -300,11 +296,10 @@ export function LaptopFitCheck({
                     className="inline-flex shrink-0 items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] font-semibold text-white transition hover:bg-slate-700"
                   >
                     {isCopied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
-                    {isCopied ? 'Copied' : 'Copy'}
+                    {isCopied ? t.common.copied : t.common.copy}
                   </button>
                 </div>
 
-                {/* Free Cloud API Fallback CTA when overloaded (or quick compare) */}
                 {status === 'overloaded' && fallbackModel && (
                   <button
                     type="button"
@@ -313,9 +308,7 @@ export function LaptopFitCheck({
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <CloudLightning className="h-4 w-4 shrink-0" />
-                      <span className="truncate">
-                        Dùng Free Cloud thay thế: {fallbackModel.name}
-                      </span>
+                      <span className="truncate">{t.laptop.cloudFallbackCta(fallbackModel.name)}</span>
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </button>
