@@ -7,7 +7,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 1.8,
     "min_ram_gb": 4,
-    "best_for": ["Autocomplete", "Laptop văn phòng"],
+    "best_for": ["Autocomplete", "Thin & Light Laptops"],
     "cloud_fallback_model_id": "@cf/qwen/qwen2.5-coder-32b-instruct"
   },
   {
@@ -18,7 +18,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 1.9,
     "min_ram_gb": 4,
-    "best_for": ["Reasoning nhẹ", "Học tập offline"],
+    "best_for": ["Light Reasoning", "Offline Study"],
     "cloud_fallback_model_id": "DeepSeek-R1"
   },
   {
@@ -29,7 +29,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 2.8,
     "min_ram_gb": 6,
-    "best_for": ["Chat nhanh", "Tóm tắt văn bản"],
+    "best_for": ["Fast Chat", "Summarization"],
     "cloud_fallback_model_id": "llama-3.1-8b-instant"
   },
   {
@@ -40,7 +40,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 3.8,
     "min_ram_gb": 8,
-    "best_for": ["Đa năng", "Vision nhẹ", "Tiếng Việt ổn"],
+    "best_for": ["General Purpose", "Light Vision", "Multilingual"],
     "cloud_fallback_model_id": "gemini-2.5-flash"
   },
   {
@@ -51,7 +51,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 5.5,
     "min_ram_gb": 8,
-    "best_for": ["Coding", "Autocomplete", "Debug"],
+    "best_for": ["Coding", "Autocomplete", "Debugging"],
     "cloud_fallback_model_id": "codestral-latest"
   },
   {
@@ -73,7 +73,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 5.9,
     "min_ram_gb": 8,
-    "best_for": ["Reasoning", "Giải thuật", "Toán"],
+    "best_for": ["Reasoning", "Algorithms", "Math"],
     "cloud_fallback_model_id": "DeepSeek-R1"
   },
   {
@@ -84,7 +84,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 6.8,
     "min_ram_gb": 12,
-    "best_for": ["Viết lách", "Dịch thuật", "Hỏi đáp"],
+    "best_for": ["Writing", "Translation", "Q&A"],
     "cloud_fallback_model_id": "gemini-2.5-flash"
   },
   {
@@ -95,7 +95,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 9.2,
     "min_ram_gb": 16,
-    "best_for": ["Đa phương thức", "Chất lượng cao", "Tiếng Việt tốt"],
+    "best_for": ["Multimodal", "High Quality", "Multilingual"],
     "cloud_fallback_model_id": "gemini-2.5-flash"
   },
   {
@@ -117,7 +117,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 10.8,
     "min_ram_gb": 16,
-    "best_for": ["Coding chuyên sâu", "Refactor", "Cline / Continue"],
+    "best_for": ["Advanced Coding", "Refactoring", "Cline / Continue"],
     "cloud_fallback_model_id": "codestral-latest"
   },
   {
@@ -128,7 +128,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 10.8,
     "min_ram_gb": 16,
-    "best_for": ["Suy luận logic", "Phân tích bài toán"],
+    "best_for": ["Logic Reasoning", "Problem Solving"],
     "cloud_fallback_model_id": "DeepSeek-R1"
   },
   {
@@ -139,7 +139,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 19.5,
     "min_ram_gb": 32,
-    "best_for": ["Đa năng cao cấp", "Vision", "Dịch & Viết"],
+    "best_for": ["High-End General", "Vision", "Writing"],
     "cloud_fallback_model_id": "gemini-2.5-pro"
   },
   {
@@ -150,7 +150,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 22.0,
     "min_ram_gb": 32,
-    "best_for": ["Coding cấp Senior", "Agentic Coding"],
+    "best_for": ["Senior-Level Coding", "Agentic Coding"],
     "cloud_fallback_model_id": "@cf/qwen/qwen2.5-coder-32b-instruct"
   },
   {
@@ -161,7 +161,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 22.0,
     "min_ram_gb": 32,
-    "best_for": ["Deep Reasoning", "Toán & Coding phức tạp"],
+    "best_for": ["Deep Reasoning", "Complex Math & Code"],
     "cloud_fallback_model_id": "qwen-qwq-32b"
   },
   {
@@ -172,7 +172,7 @@
     "quantization": "Q4_K_M",
     "min_vram_gb": 44.0,
     "min_ram_gb": 64,
-    "best_for": ["Flagship Open-Weight", "Tổng hợp chuyên sâu"],
+    "best_for": ["Flagship Open-Weight", "Deep Synthesis"],
     "cloud_fallback_model_id": "llama-3.3-70b-versatile"
   }
 ]

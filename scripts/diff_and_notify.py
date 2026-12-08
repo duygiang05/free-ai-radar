@@ -78,10 +78,10 @@ def send_telegram_notification(added: list[dict[str, Any]], removed: list[dict[s
         return
 
     lines = [
-        "🚀 *Free AI & Cloud Radar — Model Miễn Phí Mới!*",
-        f"Tổng số model miễn phí hiện tại: *{total}*",
+        "🚀 *Free AI & Cloud Radar — New Free Models Detected!*",
+        f"Total active free models: *{total}*",
         "",
-        f"✨ *Mới thêm ({len(added)}):*",
+        f"✨ *Newly added ({len(added)}):*",
     ]
     for m in added[:12]:
         ctx_k = int(m.get("context_length") or 0) // 1000
@@ -90,11 +90,11 @@ def send_telegram_notification(added: list[dict[str, Any]], removed: list[dict[s
             f"• *{escape_markdown(str(m.get('name')))}* ({escape_markdown(str(m.get('provider')))}) — `{ctx_label}`"
         )
     if len(added) > 12:
-        lines.append(f"_...và {len(added) - 12} model mới khác_")
+        lines.append(f"_...and {len(added) - 12} more new models_")
 
     if removed:
         lines.append("")
-        lines.append(f"🗑️ *Đã gỡ/thu phí ({len(removed)}):* " + ", ".join(escape_markdown(str(m.get("name"))) for m in removed[:5]))
+        lines.append(f"🗑️ *Removed / Paid ({len(removed)}):* " + ", ".join(escape_markdown(str(m.get("name"))) for m in removed[:5]))
 
     lines.extend(["", "#FreeAI #FreeLLM #CloudRadar"])
     message = "\n".join(lines)
@@ -178,7 +178,7 @@ def main() -> int:
                 "timestamp": now_iso,
                 "date": today_str,
                 "event_type": "daily_diff",
-                "summary": f"Thêm {len(added_models)} model mới, gỡ {len(removed_models)} model",
+                "summary": f"Added {len(added_models)} new model(s), removed {len(removed_models)} model(s)",
                 "total_models": len(current_models),
                 "added": added_models,
                 "removed": removed_models,
@@ -195,7 +195,7 @@ def main() -> int:
                 "timestamp": now_iso,
                 "date": today_str,
                 "event_type": "initial_sync",
-                "summary": f"Khởi tạo radar với {len(current_models)} Free LLM APIs đang hoạt động",
+                "summary": f"Initialized radar with {len(current_models)} active Free LLM APIs",
                 "total_models": len(current_models),
                 "added": initial_highlights,
                 "removed": [],

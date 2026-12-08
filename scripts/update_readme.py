@@ -54,18 +54,18 @@ def build_auto_section() -> str:
     alive_cloud = (cloud_status.get("summary") or {}).get("alive", 0)
 
     lines = [
-        f"> **Cập nhật tự động gần nhất:** `{updated_at}`",
+        f"> **Last automated sync:** `{updated_at}`",
         "",
-        "| Chỉ số Radar | Giá trị |",
+        "| Radar Metric | Value |",
         "| :--- | :---: |",
-        f"| Free LLM APIs hoạt động | **{total_llms}** ({providers_count} providers, **{new_llms}** `NEW`) |",
-        f"| Free Cloud & DB Services | **{total_cloud}** ({no_card_cloud} không cần thẻ Visa, {no_sleep_cloud} không ngủ đông) |",
-        f"| Trạng thái Link Cloud (`alive`) | **{alive_cloud}/{total_cloud}** |",
+        f"| Active Free LLM APIs | **{total_llms}** ({providers_count} providers, **{new_llms}** `NEW`) |",
+        f"| Free Cloud & DB Services | **{total_cloud}** ({no_card_cloud} No-Card, {no_sleep_cloud} No-Sleep) |",
+        f"| Cloud Pricing Links Healthy (`alive`) | **{alive_cloud}/{total_cloud}** |",
         f"| Local AI Models (Ollama) | **{len(local_models)}** (1.5B → 70B) |",
         "",
-        "### Top 10 Free LLM Models mới nhất / nổi bật",
+        "### Top 10 Latest / Featured Free LLM Models",
         "",
-        "| Model | Provider | Context | Tools | Vision | Trạng thái |",
+        "| Model | Provider | Context | Tools | Vision | Status |",
         "| :--- | :--- | :---: | :---: | :---: | :---: |",
     ]
 
