@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-08T07:50:41Z",
+  "updated_at": "2026-12-09T09:10:24Z",
   "events": [
+    {
+      "id": "sync-20261209091024",
+      "timestamp": "2026-12-09T09:10:24Z",
+      "date": "2026-12-09",
+      "event_type": "daily_diff",
+      "summary": "Added 1 new model(s), removed 1 model(s)",
+      "total_models": 31,
+      "added": [
+        {
+          "id": "openrouter:meta/muse-ember-1.1:free",
+          "name": "Meta: Muse Ember 1.1",
+          "provider": "OpenRouter",
+          "model_id": "meta/muse-ember-1.1:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/meta/muse-ember-1.1:free"
+        }
+      ],
+      "removed": [
+        {
+          "id": "openrouter:stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "provider": "OpenRouter",
+          "model_id": "stealth/tinsel-alpha",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/stealth/tinsel-alpha"
+        }
+      ]
+    },
     {
       "id": "init-20261208071823",
       "timestamp": "2026-12-08T07:18:23Z",

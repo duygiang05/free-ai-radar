@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T07:50:39Z",
+  "updated_at": "2026-12-09T09:10:23Z",
   "total_free_models": 31,
   "models": [
     {
@@ -43,6 +43,27 @@
       "docs_url": "https://openrouter.ai/models/google/lyria-3-pro-preview"
     },
     {
+      "id": "openrouter:meta/muse-ember-1.1:free",
+      "provider": "OpenRouter",
+      "name": "Meta: Muse Ember 1.1",
+      "model_id": "meta/muse-ember-1.1:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context",
+        "tools"
+      ],
+      "is_new": true,
+      "first_seen": "2026-12-09",
+      "docs_url": "https://openrouter.ai/models/meta/muse-ember-1.1:free"
+    },
+    {
       "id": "openrouter:particle-ai/particle-1:free",
       "provider": "OpenRouter",
       "name": "Particle AI: Particle-1",
@@ -62,27 +83,6 @@
       "is_new": true,
       "first_seen": "2026-12-08",
       "docs_url": "https://openrouter.ai/models/particle-ai/particle-1:free"
-    },
-    {
-      "id": "openrouter:stealth/tinsel-alpha",
-      "provider": "OpenRouter",
-      "name": "Tinsel Alpha",
-      "model_id": "stealth/tinsel-alpha",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1048576,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/stealth/tinsel-alpha"
     },
     {
       "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
