@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T09:10:23Z",
-  "total_free_models": 31,
+  "updated_at": "2026-12-10T12:37:51Z",
+  "total_free_models": 30,
   "models": [
     {
       "id": "openrouter:google/lyria-3-clip-preview",
@@ -62,27 +62,6 @@
       "is_new": true,
       "first_seen": "2026-12-09",
       "docs_url": "https://openrouter.ai/models/meta/muse-ember-1.1:free"
-    },
-    {
-      "id": "openrouter:particle-ai/particle-1:free",
-      "provider": "OpenRouter",
-      "name": "Particle AI: Particle-1",
-      "model_id": "particle-ai/particle-1:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1048576,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/particle-ai/particle-1:free"
     },
     {
       "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",

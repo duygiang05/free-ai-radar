@@ -1,6 +1,25 @@
 {
-  "updated_at": "2026-12-09T09:10:24Z",
+  "updated_at": "2026-12-10T12:37:52Z",
   "events": [
+    {
+      "id": "sync-20261210123752",
+      "timestamp": "2026-12-10T12:37:52Z",
+      "date": "2026-12-10",
+      "event_type": "daily_diff",
+      "summary": "Added 0 new model(s), removed 1 model(s)",
+      "total_models": 30,
+      "added": [],
+      "removed": [
+        {
+          "id": "openrouter:particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1",
+          "provider": "OpenRouter",
+          "model_id": "particle-ai/particle-1:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/particle-ai/particle-1:free"
+        }
+      ]
+    },
     {
       "id": "sync-20261209091024",
       "timestamp": "2026-12-09T09:10:24Z",
