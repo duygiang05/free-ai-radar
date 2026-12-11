@@ -36,7 +36,7 @@ Most curated resource lists are static Markdown pages updated manually. **Free A
 ## Live Radar Stats
 
 <!-- AUTO-STATS-START -->
-> **Last automated sync:** `2026-12-10T12:37:51Z`
+> **Last automated sync:** `2026-12-11T13:19:11Z`
 
 | Radar Metric | Value |
 | :--- | :---: |
