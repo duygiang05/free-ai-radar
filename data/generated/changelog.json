@@ -1,6 +1,33 @@
 {
-  "updated_at": "2026-12-13T11:19:35Z",
+  "updated_at": "2026-12-14T12:02:43Z",
   "events": [
+    {
+      "id": "sync-20261214120243",
+      "timestamp": "2026-12-14T12:02:43Z",
+      "date": "2026-12-14",
+      "event_type": "daily_diff",
+      "summary": "Added 2 new model(s), removed 0 model(s)",
+      "total_models": 32,
+      "added": [
+        {
+          "id": "openrouter:z-ai/glm-5.3:free",
+          "name": "Z.ai: GLM 5.3",
+          "provider": "OpenRouter",
+          "model_id": "z-ai/glm-5.3:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/z-ai/glm-5.3:free"
+        },
+        {
+          "id": "openrouter:~z-ai/glm-latest:free",
+          "name": "Z.ai: GLM Latest",
+          "provider": "OpenRouter",
+          "model_id": "~z-ai/glm-latest:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/~z-ai/glm-latest:free"
+        }
+      ],
+      "removed": []
+    },
     {
       "id": "sync-20261210123752",
       "timestamp": "2026-12-10T12:37:52Z",
