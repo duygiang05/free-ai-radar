@@ -1,47 +1,7 @@
 {
-  "updated_at": "2026-12-14T12:02:37Z",
+  "updated_at": "2026-12-15T17:58:49Z",
   "total_free_models": 32,
   "models": [
-    {
-      "id": "openrouter:google/lyria-3-clip-preview",
-      "provider": "OpenRouter",
-      "name": "Google: Lyria 3 Clip Preview",
-      "model_id": "google/lyria-3-clip-preview",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1048576,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": false,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/google/lyria-3-clip-preview"
-    },
-    {
-      "id": "openrouter:google/lyria-3-pro-preview",
-      "provider": "OpenRouter",
-      "name": "Google: Lyria 3 Pro Preview",
-      "model_id": "google/lyria-3-pro-preview",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1048576,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": false,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/google/lyria-3-pro-preview"
-    },
     {
       "id": "openrouter:meta/muse-ember-1.1:free",
       "provider": "OpenRouter",
@@ -104,239 +64,6 @@
       "is_new": true,
       "first_seen": "2026-12-14",
       "docs_url": "https://openrouter.ai/models/~z-ai/glm-latest:free"
-    },
-    {
-      "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
-      "provider": "OpenRouter",
-      "name": "NVIDIA: Nemotron 3 Ultra",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1000000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3-ultra-550b-a55b:free"
-    },
-    {
-      "id": "openrouter:nvidia/nemotron-3.5-lightning:free",
-      "provider": "OpenRouter",
-      "name": "NVIDIA: Nemotron 3.5 Lightning",
-      "model_id": "nvidia/nemotron-3.5-lightning:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1000000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3.5-lightning:free"
-    },
-    {
-      "id": "openrouter:nvidia/nemotron-3.5-super-vl:free",
-      "provider": "OpenRouter",
-      "name": "NVIDIA: Nemotron 3.5 Super VL",
-      "model_id": "nvidia/nemotron-3.5-super-vl:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1000000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl:free"
-    },
-    {
-      "id": "openrouter:scaledown/toolcall:free",
-      "provider": "OpenRouter",
-      "name": "ScaleDown: Toolcall",
-      "model_id": "scaledown/toolcall:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1000000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/scaledown/toolcall:free"
-    },
-    {
-      "id": "openrouter:google/gemma-4-26b-a4b-it:free",
-      "provider": "OpenRouter",
-      "name": "Google: Gemma 4 26B A4B",
-      "model_id": "google/gemma-4-26b-a4b-it:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 262144,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/google/gemma-4-26b-a4b-it:free"
-    },
-    {
-      "id": "openrouter:google/gemma-4-31b-it:free",
-      "provider": "OpenRouter",
-      "name": "Google: Gemma 4 31B",
-      "model_id": "google/gemma-4-31b-it:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 262144,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/google/gemma-4-31b-it:free"
-    },
-    {
-      "id": "openrouter:liquid/lfm-3-1.7b:free",
-      "provider": "OpenRouter",
-      "name": "LiquidAI: LFM3-1.7B",
-      "model_id": "liquid/lfm-3-1.7b:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 262144,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/liquid/lfm-3-1.7b:free"
-    },
-    {
-      "id": "openrouter:recursive/flint-v1.1:free",
-      "provider": "OpenRouter",
-      "name": "Recursive: Flint 1.1",
-      "model_id": "recursive/flint-v1.1:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 262144,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/recursive/flint-v1.1:free"
-    },
-    {
-      "id": "openrouter:~recursive/flint-latest:free",
-      "provider": "OpenRouter",
-      "name": "Recursive: Flint Latest",
-      "model_id": "~recursive/flint-latest:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 262144,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/~recursive/flint-latest:free"
-    },
-    {
-      "id": "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "provider": "OpenRouter",
-      "name": "NVIDIA: Nemotron 3 Nano Omni",
-      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 256000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "reasoning",
-        "vision",
-        "high-context",
-        "fast",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-    },
-    {
-      "id": "openrouter:openrouter/free",
-      "provider": "OpenRouter",
-      "name": "Free Models Router",
-      "model_id": "openrouter/free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 200000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
-      "requires_card": false,
-      "tags": [
-        "vision",
-        "high-context",
-        "tools"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-08",
-      "docs_url": "https://openrouter.ai/models/openrouter/free"
     },
     {
       "id": "google-ai-studio:gemini-2.0-flash",
@@ -683,6 +410,279 @@
       "is_new": false,
       "first_seen": "2026-12-01",
       "docs_url": "https://inference-docs.cerebras.ai/models/overview"
+    },
+    {
+      "id": "openrouter:google/lyria-3-clip-preview",
+      "provider": "OpenRouter",
+      "name": "Google: Lyria 3 Clip Preview",
+      "model_id": "google/lyria-3-clip-preview",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": false,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/google/lyria-3-clip-preview"
+    },
+    {
+      "id": "openrouter:google/lyria-3-pro-preview",
+      "provider": "OpenRouter",
+      "name": "Google: Lyria 3 Pro Preview",
+      "model_id": "google/lyria-3-pro-preview",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": false,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/google/lyria-3-pro-preview"
+    },
+    {
+      "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "OpenRouter",
+      "name": "NVIDIA: Nemotron 3 Ultra",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1000000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "id": "openrouter:nvidia/nemotron-3.5-lightning:free",
+      "provider": "OpenRouter",
+      "name": "NVIDIA: Nemotron 3.5 Lightning",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1000000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3.5-lightning:free"
+    },
+    {
+      "id": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+      "provider": "OpenRouter",
+      "name": "NVIDIA: Nemotron 3.5 Super VL",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1000000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context",
+        "tools"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "id": "openrouter:scaledown/toolcall:free",
+      "provider": "OpenRouter",
+      "name": "ScaleDown: Toolcall",
+      "model_id": "scaledown/toolcall:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1000000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/scaledown/toolcall:free"
+    },
+    {
+      "id": "openrouter:google/gemma-4-26b-a4b-it:free",
+      "provider": "OpenRouter",
+      "name": "Google: Gemma 4 26B A4B",
+      "model_id": "google/gemma-4-26b-a4b-it:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 262144,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context",
+        "tools"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/google/gemma-4-26b-a4b-it:free"
+    },
+    {
+      "id": "openrouter:google/gemma-4-31b-it:free",
+      "provider": "OpenRouter",
+      "name": "Google: Gemma 4 31B",
+      "model_id": "google/gemma-4-31b-it:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 262144,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context",
+        "tools"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/google/gemma-4-31b-it:free"
+    },
+    {
+      "id": "openrouter:liquid/lfm-3-1.7b:free",
+      "provider": "OpenRouter",
+      "name": "LiquidAI: LFM3-1.7B",
+      "model_id": "liquid/lfm-3-1.7b:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 262144,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/liquid/lfm-3-1.7b:free"
+    },
+    {
+      "id": "openrouter:recursive/flint-v1.1:free",
+      "provider": "OpenRouter",
+      "name": "Recursive: Flint 1.1",
+      "model_id": "recursive/flint-v1.1:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 262144,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/recursive/flint-v1.1:free"
+    },
+    {
+      "id": "openrouter:~recursive/flint-latest:free",
+      "provider": "OpenRouter",
+      "name": "Recursive: Flint Latest",
+      "model_id": "~recursive/flint-latest:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 262144,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/~recursive/flint-latest:free"
+    },
+    {
+      "id": "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "OpenRouter",
+      "name": "NVIDIA: Nemotron 3 Nano Omni",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 256000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "reasoning",
+        "vision",
+        "high-context",
+        "fast",
+        "tools"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    },
+    {
+      "id": "openrouter:openrouter/free",
+      "provider": "OpenRouter",
+      "name": "Free Models Router",
+      "model_id": "openrouter/free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 200000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": true,
+      "requires_card": false,
+      "tags": [
+        "vision",
+        "high-context",
+        "tools"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-08",
+      "docs_url": "https://openrouter.ai/models/openrouter/free"
     }
   ]
 }
