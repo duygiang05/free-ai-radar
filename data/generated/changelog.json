@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-15T17:58:50Z",
+  "updated_at": "2026-12-16T10:51:21Z",
   "events": [
+    {
+      "id": "sync-20261216105121",
+      "timestamp": "2026-12-16T10:51:21Z",
+      "date": "2026-12-16",
+      "event_type": "daily_diff",
+      "summary": "Added 2 new model(s), removed 1 model(s)",
+      "total_models": 33,
+      "added": [
+        {
+          "id": "openrouter:google/lyria-4",
+          "name": "Google: Lyria 4",
+          "provider": "OpenRouter",
+          "model_id": "google/lyria-4",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/google/lyria-4"
+        },
+        {
+          "id": "openrouter:scaledown/toolcall-fast:free",
+          "name": "ScaleDown: Toolcall Fast",
+          "provider": "OpenRouter",
+          "model_id": "scaledown/toolcall-fast:free",
+          "context_length": 100000,
+          "docs_url": "https://openrouter.ai/models/scaledown/toolcall-fast:free"
+        }
+      ],
+      "removed": [
+        {
+          "id": "openrouter:meta/muse-ember-1.1:free",
+          "name": "Meta: Muse Ember 1.1",
+          "provider": "OpenRouter",
+          "model_id": "meta/muse-ember-1.1:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/meta/muse-ember-1.1:free"
+        }
+      ]
+    },
     {
       "id": "sync-20261214120243",
       "timestamp": "2026-12-14T12:02:43Z",

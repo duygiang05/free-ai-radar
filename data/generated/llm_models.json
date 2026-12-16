@@ -1,27 +1,26 @@
 {
-  "updated_at": "2026-12-15T17:58:49Z",
-  "total_free_models": 32,
+  "updated_at": "2026-12-16T10:51:19Z",
+  "total_free_models": 33,
   "models": [
     {
-      "id": "openrouter:meta/muse-ember-1.1:free",
+      "id": "openrouter:google/lyria-4",
       "provider": "OpenRouter",
-      "name": "Meta: Muse Ember 1.1",
-      "model_id": "meta/muse-ember-1.1:free",
+      "name": "Google: Lyria 4",
+      "model_id": "google/lyria-4",
       "base_url": "https://openrouter.ai/api/v1",
       "context_length": 1048576,
       "rate_limit": "20 req/min, 50 req/day",
       "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": true,
+      "supports_tools": false,
+      "supports_vision": false,
       "requires_card": false,
       "tags": [
-        "vision",
         "high-context",
-        "tools"
+        "general"
       ],
       "is_new": true,
-      "first_seen": "2026-12-09",
-      "docs_url": "https://openrouter.ai/models/meta/muse-ember-1.1:free"
+      "first_seen": "2026-12-16",
+      "docs_url": "https://openrouter.ai/models/google/lyria-4"
     },
     {
       "id": "openrouter:z-ai/glm-5.3:free",
@@ -64,6 +63,26 @@
       "is_new": true,
       "first_seen": "2026-12-14",
       "docs_url": "https://openrouter.ai/models/~z-ai/glm-latest:free"
+    },
+    {
+      "id": "openrouter:scaledown/toolcall-fast:free",
+      "provider": "OpenRouter",
+      "name": "ScaleDown: Toolcall Fast",
+      "model_id": "scaledown/toolcall-fast:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 100000,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "tools",
+        "general"
+      ],
+      "is_new": true,
+      "first_seen": "2026-12-16",
+      "docs_url": "https://openrouter.ai/models/scaledown/toolcall-fast:free"
     },
     {
       "id": "google-ai-studio:gemini-2.0-flash",
