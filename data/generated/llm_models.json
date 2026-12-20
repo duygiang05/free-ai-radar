@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T03:37:22Z",
-  "total_free_models": 33,
+  "updated_at": "2026-12-20T03:20:07Z",
+  "total_free_models": 34,
   "models": [
     {
       "id": "openrouter:google/lyria-4",
@@ -21,6 +21,27 @@
       "is_new": true,
       "first_seen": "2026-12-16",
       "docs_url": "https://openrouter.ai/models/google/lyria-4"
+    },
+    {
+      "id": "openrouter:prime-intellect/intellect-4:free",
+      "provider": "OpenRouter",
+      "name": "Prime Intellect: INTELLECT-4",
+      "model_id": "prime-intellect/intellect-4:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": true,
+      "first_seen": "2026-12-20",
+      "docs_url": "https://openrouter.ai/models/prime-intellect/intellect-4:free"
     },
     {
       "id": "openrouter:z-ai/glm-5.3:free",

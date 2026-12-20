@@ -36,11 +36,11 @@ Most curated resource lists are static Markdown pages updated manually. **Free A
 ## Live Radar Stats
 
 <!-- AUTO-STATS-START -->
-> **Last automated sync:** `2026-12-19T03:37:22Z`
+> **Last automated sync:** `2026-12-20T03:20:07Z`
 
 | Radar Metric | Value |
 | :--- | :---: |
-| Active Free LLM APIs | **33** (7 providers, **4** `NEW`) |
+| Active Free LLM APIs | **34** (7 providers, **5** `NEW`) |
 | Free Cloud & DB Services | **22** (19 No-Card, 16 No-Sleep) |
 | Cloud Pricing Links Healthy (`alive`) | **22/22** |
 | Local AI Models (Ollama) | **16** (1.5B → 70B) |
@@ -49,6 +49,7 @@ Most curated resource lists are static Markdown pages updated manually. **Free A
 
 | Model | Provider | Context | Tools | Vision | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
+| [Prime Intellect: INTELLECT-4](https://openrouter.ai/models/prime-intellect/intellect-4:free) | OpenRouter | `1.0M` | ✅ | — | `NEW` |
 | [Google: Lyria 4](https://openrouter.ai/models/google/lyria-4) | OpenRouter | `1.0M` | — | — | `NEW` |
 | [ScaleDown: Toolcall Fast](https://openrouter.ai/models/scaledown/toolcall-fast:free) | OpenRouter | `100K` | ✅ | — | `NEW` |
 | [Z.ai: GLM 5.3](https://openrouter.ai/models/z-ai/glm-5.3:free) | OpenRouter | `1.0M` | ✅ | — | `NEW` |
@@ -58,7 +59,6 @@ Most curated resource lists are static Markdown pages updated manually. **Free A
 | [NVIDIA: Nemotron 3 Ultra](https://openrouter.ai/models/nvidia/nemotron-3-ultra-550b-a55b:free) | OpenRouter | `1.0M` | ✅ | — | Active |
 | [NVIDIA: Nemotron 3.5 Lightning](https://openrouter.ai/models/nvidia/nemotron-3.5-lightning:free) | OpenRouter | `1.0M` | ✅ | — | Active |
 | [NVIDIA: Nemotron 3.5 Super VL](https://openrouter.ai/models/nvidia/nemotron-3.5-super-vl:free) | OpenRouter | `1.0M` | ✅ | ✅ | Active |
-| [ScaleDown: Toolcall](https://openrouter.ai/models/scaledown/toolcall:free) | OpenRouter | `1.0M` | ✅ | — | Active |
 <!-- AUTO-STATS-END -->
 
 ---
