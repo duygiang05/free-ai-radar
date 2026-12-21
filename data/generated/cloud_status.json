@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T03:20:08Z",
+  "checked_at": "2026-12-21T03:41:13Z",
   "summary": {
     "total": 22,
     "alive": 22,
@@ -13,9 +13,9 @@
       "url": "https://pages.cloudflare.com/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 77,
+      "latency_ms": 414,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "vercel-hobby": {
       "id": "vercel-hobby",
@@ -23,9 +23,9 @@
       "url": "https://vercel.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 52,
+      "latency_ms": 168,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "github-pages": {
       "id": "github-pages",
@@ -33,9 +33,9 @@
       "url": "https://pages.github.com/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 32,
+      "latency_ms": 109,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "netlify-free": {
       "id": "netlify-free",
@@ -43,9 +43,9 @@
       "url": "https://www.netlify.com/pricing/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 40,
+      "latency_ms": 132,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "surge-sh": {
       "id": "surge-sh",
@@ -53,9 +53,9 @@
       "url": "https://surge.sh/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 187,
+      "latency_ms": 418,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "cloudflare-workers": {
       "id": "cloudflare-workers",
@@ -63,9 +63,9 @@
       "url": "https://workers.cloudflare.com/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 71,
+      "latency_ms": 456,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "render-free": {
       "id": "render-free",
@@ -73,9 +73,9 @@
       "url": "https://render.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 117,
+      "latency_ms": 153,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "deno-deploy": {
       "id": "deno-deploy",
@@ -83,9 +83,9 @@
       "url": "https://deno.com/deploy/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 79,
+      "latency_ms": 77,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "koyeb-free": {
       "id": "koyeb-free",
@@ -93,9 +93,9 @@
       "url": "https://www.koyeb.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 92,
+      "latency_ms": 231,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "fly-io": {
       "id": "fly-io",
@@ -103,9 +103,9 @@
       "url": "https://fly.io/docs/about/pricing/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 120,
+      "latency_ms": 345,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "huggingface-spaces": {
       "id": "huggingface-spaces",
@@ -113,9 +113,9 @@
       "url": "https://huggingface.co/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 28,
+      "latency_ms": 106,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "neon-postgres": {
       "id": "neon-postgres",
@@ -123,9 +123,9 @@
       "url": "https://neon.tech/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 119,
+      "latency_ms": 391,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "supabase-postgres": {
       "id": "supabase-postgres",
@@ -133,9 +133,9 @@
       "url": "https://supabase.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 52,
+      "latency_ms": 120,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "turso-libsql": {
       "id": "turso-libsql",
@@ -143,9 +143,9 @@
       "url": "https://turso.tech/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 331,
+      "latency_ms": 302,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "mongodb-atlas": {
       "id": "mongodb-atlas",
@@ -153,9 +153,9 @@
       "url": "https://www.mongodb.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 385,
+      "latency_ms": 844,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "upstash-redis": {
       "id": "upstash-redis",
@@ -163,9 +163,9 @@
       "url": "https://upstash.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 83,
+      "latency_ms": 302,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "aiven-postgres": {
       "id": "aiven-postgres",
@@ -173,9 +173,9 @@
       "url": "https://aiven.io/free-postgresql-database",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 353,
+      "latency_ms": 693,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "cloudflare-r2": {
       "id": "cloudflare-r2",
@@ -183,9 +183,9 @@
       "url": "https://developers.cloudflare.com/r2/pricing/",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 62,
+      "latency_ms": 91,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "cloudinary-free": {
       "id": "cloudinary-free",
@@ -193,9 +193,9 @@
       "url": "https://cloudinary.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 38,
+      "latency_ms": 94,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "clerk-auth": {
       "id": "clerk-auth",
@@ -203,9 +203,9 @@
       "url": "https://clerk.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 112,
+      "latency_ms": 234,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "backblaze-b2": {
       "id": "backblaze-b2",
@@ -213,9 +213,9 @@
       "url": "https://www.backblaze.com/cloud-storage/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 75,
+      "latency_ms": 245,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     },
     "uploadthing": {
       "id": "uploadthing",
@@ -223,9 +223,9 @@
       "url": "https://uploadthing.com/pricing",
       "status": "alive",
       "http_status": 200,
-      "latency_ms": 232,
+      "latency_ms": 419,
       "note": "OK",
-      "checked_at": "2026-12-20T03:20:07Z"
+      "checked_at": "2026-12-21T03:41:12Z"
     }
   }
 }

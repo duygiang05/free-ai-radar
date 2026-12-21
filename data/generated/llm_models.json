@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T03:20:07Z",
+  "updated_at": "2026-12-21T03:41:12Z",
   "total_free_models": 34,
   "models": [
     {
@@ -42,48 +42,6 @@
       "is_new": true,
       "first_seen": "2026-12-20",
       "docs_url": "https://openrouter.ai/models/prime-intellect/intellect-4:free"
-    },
-    {
-      "id": "openrouter:z-ai/glm-5.3:free",
-      "provider": "OpenRouter",
-      "name": "Z.ai: GLM 5.3",
-      "model_id": "z-ai/glm-5.3:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1048576,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-14",
-      "docs_url": "https://openrouter.ai/models/z-ai/glm-5.3:free"
-    },
-    {
-      "id": "openrouter:~z-ai/glm-latest:free",
-      "provider": "OpenRouter",
-      "name": "Z.ai: GLM Latest",
-      "model_id": "~z-ai/glm-latest:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 1048576,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "high-context",
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-14",
-      "docs_url": "https://openrouter.ai/models/~z-ai/glm-latest:free"
     },
     {
       "id": "openrouter:scaledown/toolcall-fast:free",
@@ -490,6 +448,48 @@
       "is_new": false,
       "first_seen": "2026-12-08",
       "docs_url": "https://openrouter.ai/models/google/lyria-3-pro-preview"
+    },
+    {
+      "id": "openrouter:z-ai/glm-5.3:free",
+      "provider": "OpenRouter",
+      "name": "Z.ai: GLM 5.3",
+      "model_id": "z-ai/glm-5.3:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-14",
+      "docs_url": "https://openrouter.ai/models/z-ai/glm-5.3:free"
+    },
+    {
+      "id": "openrouter:~z-ai/glm-latest:free",
+      "provider": "OpenRouter",
+      "name": "Z.ai: GLM Latest",
+      "model_id": "~z-ai/glm-latest:free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": true,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "tools",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-14",
+      "docs_url": "https://openrouter.ai/models/~z-ai/glm-latest:free"
     },
     {
       "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
