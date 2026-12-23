@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-22T05:14:48Z",
+  "updated_at": "2026-12-23T04:30:51Z",
   "events": [
+    {
+      "id": "sync-20261223043051",
+      "timestamp": "2026-12-23T04:30:51Z",
+      "date": "2026-12-23",
+      "event_type": "daily_diff",
+      "summary": "Added 1 new model(s), removed 1 model(s)",
+      "total_models": 34,
+      "added": [
+        {
+          "id": "openrouter:particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1",
+          "provider": "OpenRouter",
+          "model_id": "particle-ai/particle-1:free",
+          "context_length": 1048576,
+          "docs_url": "https://openrouter.ai/models/particle-ai/particle-1:free"
+        }
+      ],
+      "removed": [
+        {
+          "id": "openrouter:scaledown/toolcall-fast:free",
+          "name": "ScaleDown: Toolcall Fast",
+          "provider": "OpenRouter",
+          "model_id": "scaledown/toolcall-fast:free",
+          "context_length": 100000,
+          "docs_url": "https://openrouter.ai/models/scaledown/toolcall-fast:free"
+        }
+      ]
+    },
     {
       "id": "sync-20261220032008",
       "timestamp": "2026-12-20T03:20:08Z",

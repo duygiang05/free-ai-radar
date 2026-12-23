@@ -1,26 +1,27 @@
 {
-  "updated_at": "2026-12-22T05:14:47Z",
+  "updated_at": "2026-12-23T04:30:50Z",
   "total_free_models": 34,
   "models": [
     {
-      "id": "openrouter:google/lyria-4",
+      "id": "openrouter:particle-ai/particle-1:free",
       "provider": "OpenRouter",
-      "name": "Google: Lyria 4",
-      "model_id": "google/lyria-4",
+      "name": "Particle AI: Particle-1",
+      "model_id": "particle-ai/particle-1:free",
       "base_url": "https://openrouter.ai/api/v1",
       "context_length": 1048576,
       "rate_limit": "20 req/min, 50 req/day",
       "openai_compatible": true,
-      "supports_tools": false,
-      "supports_vision": false,
+      "supports_tools": true,
+      "supports_vision": true,
       "requires_card": false,
       "tags": [
+        "vision",
         "high-context",
-        "general"
+        "tools"
       ],
       "is_new": true,
-      "first_seen": "2026-12-16",
-      "docs_url": "https://openrouter.ai/models/google/lyria-4"
+      "first_seen": "2026-12-23",
+      "docs_url": "https://openrouter.ai/models/particle-ai/particle-1:free"
     },
     {
       "id": "openrouter:prime-intellect/intellect-4:free",
@@ -42,26 +43,6 @@
       "is_new": true,
       "first_seen": "2026-12-20",
       "docs_url": "https://openrouter.ai/models/prime-intellect/intellect-4:free"
-    },
-    {
-      "id": "openrouter:scaledown/toolcall-fast:free",
-      "provider": "OpenRouter",
-      "name": "ScaleDown: Toolcall Fast",
-      "model_id": "scaledown/toolcall-fast:free",
-      "base_url": "https://openrouter.ai/api/v1",
-      "context_length": 100000,
-      "rate_limit": "20 req/min, 50 req/day",
-      "openai_compatible": true,
-      "supports_tools": true,
-      "supports_vision": false,
-      "requires_card": false,
-      "tags": [
-        "tools",
-        "general"
-      ],
-      "is_new": true,
-      "first_seen": "2026-12-16",
-      "docs_url": "https://openrouter.ai/models/scaledown/toolcall-fast:free"
     },
     {
       "id": "google-ai-studio:gemini-2.0-flash",
@@ -448,6 +429,26 @@
       "is_new": false,
       "first_seen": "2026-12-08",
       "docs_url": "https://openrouter.ai/models/google/lyria-3-pro-preview"
+    },
+    {
+      "id": "openrouter:google/lyria-4",
+      "provider": "OpenRouter",
+      "name": "Google: Lyria 4",
+      "model_id": "google/lyria-4",
+      "base_url": "https://openrouter.ai/api/v1",
+      "context_length": 1048576,
+      "rate_limit": "20 req/min, 50 req/day",
+      "openai_compatible": true,
+      "supports_tools": false,
+      "supports_vision": false,
+      "requires_card": false,
+      "tags": [
+        "high-context",
+        "general"
+      ],
+      "is_new": false,
+      "first_seen": "2026-12-16",
+      "docs_url": "https://openrouter.ai/models/google/lyria-4"
     },
     {
       "id": "openrouter:z-ai/glm-5.3:free",
