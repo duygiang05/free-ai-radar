@@ -36,11 +36,11 @@ Most curated resource lists are static Markdown pages updated manually. **Free A
 ## Live Radar Stats
 
 <!-- AUTO-STATS-START -->
-> **Last automated sync:** `2026-12-26T04:17:29Z`
+> **Last automated sync:** `2026-12-27T03:56:22Z`
 
 | Radar Metric | Value |
 | :--- | :---: |
-| Active Free LLM APIs | **34** (7 providers, **2** `NEW`) |
+| Active Free LLM APIs | **34** (7 providers, **1** `NEW`) |
 | Free Cloud & DB Services | **22** (19 No-Card, 16 No-Sleep) |
 | Cloud Pricing Links Healthy (`alive`) | **22/22** |
 | Local AI Models (Ollama) | **16** (1.5B → 70B) |
@@ -50,7 +50,7 @@ Most curated resource lists are static Markdown pages updated manually. **Free A
 | Model | Provider | Context | Tools | Vision | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | [Particle AI: Particle-1](https://openrouter.ai/models/particle-ai/particle-1:free) | OpenRouter | `1.0M` | ✅ | ✅ | `NEW` |
-| [Prime Intellect: INTELLECT-4](https://openrouter.ai/models/prime-intellect/intellect-4:free) | OpenRouter | `1.0M` | ✅ | — | `NEW` |
+| [Prime Intellect: INTELLECT-4](https://openrouter.ai/models/prime-intellect/intellect-4:free) | OpenRouter | `1.0M` | ✅ | — | Active |
 | [Google: Lyria 4](https://openrouter.ai/models/google/lyria-4) | OpenRouter | `1.0M` | — | — | Active |
 | [Z.ai: GLM 5.3](https://openrouter.ai/models/z-ai/glm-5.3:free) | OpenRouter | `1.0M` | ✅ | — | Active |
 | [Z.ai: GLM Latest](https://openrouter.ai/models/~z-ai/glm-latest:free) | OpenRouter | `1.0M` | ✅ | — | Active |
